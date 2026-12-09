@@ -1,0 +1,3255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portal Keselamatan Sudirman Hill Residences</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+/* Token tema gelap & terang untuk Portal Keselamatan Sudirman Hill Residences */
+:root {
+  color-scheme: dark;
+  --bg: #1a110a;
+  --card: #261a10;
+  --line: #4d3420;
+  --ink: #f6efe6;
+  --mut: #c8b49c;
+  --amb: #d9a560;
+  --red: #ff4b3a;
+  --inp: #160e08;
+  --hdr: rgba(26, 17, 10, .88);
+  --onamb: #1a1200;
+  --g1: rgba(122, 76, 38, .6);
+  --g2: rgba(200, 180, 156, .14);
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f7f1e8;
+  --card: #fffaf2;
+  --line: #e4d6c1;
+  --ink: #2a1a0e;
+  --mut: #7d6a58;
+  --amb: #7a4c26;
+  --inp: #fff;
+  --hdr: rgba(247, 241, 232, .88);
+  --onamb: #fff;
+  --g1: rgba(201, 146, 63, .28);
+  --g2: rgba(122, 76, 38, .07);
+}
+
+.card {
+  transition: background .2s, transform .2s;
+}
+
+:root[data-theme="light"] .card {
+  box-shadow: 0 14px 34px -22px rgba(90, 56, 20, .5);
+}
+
+html {
+  scroll-padding-top: 5rem;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Manrope, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+.serif {
+  font-family: Fraunces, Georgia, serif;
+}
+
+.topo {
+  background-repeat: no-repeat;
+  background-image:
+    radial-gradient(ellipse 80% 45% at 85% 0%, var(--g1), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 0% 100%, var(--g2), transparent 70%);
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+}
+
+.inp {
+  width: 100%;
+  background: var(--inp);
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  padding: .7rem .9rem;
+  color: var(--ink);
+  font-size: .95rem;
+}
+
+.inp:focus {
+  outline: 2px solid var(--amb);
+  outline-offset: 1px;
+}
+
+.lbl {
+  display: block;
+  font-size: .72rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--mut);
+  margin: .9rem 0 .35rem;
+  font-weight: 800;
+}
+
+.opt input {
+  position: absolute;
+  opacity: 0;
+}
+
+.opt span {
+  display: block;
+  padding: .6rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  font-size: .85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .18s ease;
+}
+
+.opt input:checked + span {
+  background: var(--amb);
+  color: var(--onamb);
+  border-color: var(--amb);
+}
+
+.opt input:focus-visible + span {
+  outline: 2px solid #fff;
+}
+
+dialog {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  padding: 0;
+  width: min(660px, 94vw);
+  max-height: 90vh;
+}
+
+dialog.dlg-wide {
+  width: min(1280px, 96vw);
+  max-height: 94vh;
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, .72);
+  backdrop-filter: blur(3px);
+}
+
+.wrap {
+  overflow-x: auto;
+}
+
+.donut-ring {
+  width: 7.25rem;
+  height: 7.25rem;
+  border-radius: 999px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.donut-hole {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+#printReportSheet {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 14mm;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  body > *:not(#printReportSheet) {
+    display: none !important;
+  }
+
+  #printReportSheet {
+    display: block !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-family: Manrope, system-ui, sans-serif;
+    width: 100%;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .pr-section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .pr-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.5px;
+  }
+
+  .pr-table th,
+  .pr-table td {
+    border: 1px solid #cbd5e1;
+    padding: 6px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .pr-table th {
+    background: #f1f5f9 !important;
+    font-weight: 800;
+    color: #0f172a;
+    text-transform: uppercase;
+    font-size: 9.5px;
+    letter-spacing: 0.04em;
+  }
+
+  .pr-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+</style>
+</head>
+<body class="topo min-h-screen">
+<!-- Header navigasi portal keselamatan -->
+<header class="sticky top-0 z-30 backdrop-blur" style="background:var(--hdr);border-bottom:1px solid var(--line)">
+  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center gap-3">
+    <img src="https://placehold.co/96x96/ffffff/7a4c26?text=SHR" onerror="this.onerror=null;this.src='https://placehold.co/96x96/d9a560/1a110a?text=HSE'" alt="Logo Sudirman Hill Residences" class="h-11 w-11 rounded-xl shrink-0 object-cover" style="background:#fff;padding:2px">
+    <div class="leading-tight min-w-0">
+      <div class="serif font-extrabold text-sm sm:text-base truncate">PORTAL KESELAMATAN</div>
+      <div class="text-[11px] tracking-widest" style="color:var(--mut)">SUDIRMAN HILL RESIDENCES</div>
+    </div>
+    <nav class="hidden md:flex gap-6 ml-auto text-sm font-semibold" style="color:var(--mut)">
+      <a href="#layanan" class="hover:opacity-80">Layanan</a>
+      <a href="#status" class="hover:opacity-80">Status Izin</a>
+      <a href="#pelanggaran-dept" class="hover:opacity-80">Poin Pelanggaran</a>
+    </nav>
+    <span id="syncBadge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0" style="background:var(--inp);border:1px solid var(--line);color:var(--mut)">&#9679; Siap</span>
+    <button id="btnAdmin" type="button" class="ml-auto md:ml-0 px-3 py-2 rounded-xl text-xs font-extrabold shrink-0 cursor-pointer" style="border:1px solid var(--line);background:var(--inp);color:var(--ink)" title="Buka Admin">Admin</button>
+    <button id="thm" type="button" class="w-10 h-10 rounded-full shrink-0 text-lg cursor-pointer" style="border:1px solid var(--line)" aria-label="Ganti mode gelap atau terang">&#9728;&#65039;</button>
+  </div>
+</header>
+
+<main>
+<!-- Bagian hero -->
+<section class="max-w-6xl mx-auto px-4 pt-12 pb-8 text-center">
+  <h1 class="serif font-extrabold leading-[1.02] mt-4 text-[2.5rem] sm:text-6xl">Lindungi Dirimu,<br><em style="color:var(--amb)">Lindungi Sesama.</em></h1>
+  <p class="mt-5 mx-auto max-w-xl text-base sm:text-lg" style="color:var(--mut)">Ajukan izin pekerjaan berisiko tinggi, laporkan penanganan insiden kecelakaan, dan serahkan sampah limbah B3.</p>
+</section>
+
+<!-- Kartu layanan -->
+<section id="layanan" class="max-w-6xl mx-auto px-4 py-8">
+  <h2 class="serif text-3xl font-extrabold">Layanan</h2>
+  <div class="grid md:grid-cols-3 gap-5 mt-6">
+    <button data-open="ptw" type="button" class="card p-7 text-left hover:-translate-y-1 transition cursor-pointer">
+      <div class="text-4xl">&#9937;&#65039;</div>
+      <h3 class="serif text-2xl font-extrabold mt-3">Pekerjaan Berisiko Tinggi</h3>
+      <span class="inline-block mt-4 font-bold text-sm" style="color:var(--amb)">Ajukan izin &rarr;</span>
+    </button>
+
+    <button data-open="inc" type="button" class="card p-7 text-left hover:-translate-y-1 transition cursor-pointer">
+      <div class="text-4xl">&#129657;</div>
+      <h3 class="serif text-2xl font-extrabold mt-3">Penanganan Insiden Kecelakaan</h3>
+      <span class="inline-block mt-4 font-bold text-sm" style="color:var(--amb)">Isi laporan &rarr;</span>
+    </button>
+
+    <button data-open="b3" type="button" class="card p-7 text-left hover:-translate-y-1 transition cursor-pointer">
+      <div class="text-4xl">&#9762;&#65039;</div>
+      <h3 class="serif text-2xl font-extrabold mt-3">Penyerahan Sampah Limbah B3</h3>
+      <span class="inline-block mt-4 font-bold text-sm" style="color:var(--amb)">Isi formulir &rarr;</span>
+    </button>
+  </div>
+</section>
+
+<!-- Tabel status permohonan -->
+<section id="status" class="max-w-6xl mx-auto px-4 py-8">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <h2 class="serif text-3xl font-extrabold">Status Permohonan Pekerjaan Berisiko Tinggi</h2>
+    <button id="btnRefreshPublic" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold cursor-pointer" style="border:1px solid var(--line);background:var(--card);color:var(--amb)">&#8635; Muat Ulang Data</button>
+  </div>
+  <div class="card mt-6 wrap">
+    <table class="w-full text-sm min-w-[620px]">
+      <thead style="color:var(--mut)">
+        <tr class="text-left text-xs uppercase tracking-wider">
+          <th class="p-4">Pemohon</th>
+          <th>Jenis Pekerjaan &amp; Lokasi</th>
+          <th>Tanggal</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="tbl"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Log akumulasi poin pelanggaran keselamatan per departemen (dashboard karyawan) -->
+<section id="pelanggaran-dept" class="max-w-6xl mx-auto px-4 py-8">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h2 class="serif text-3xl font-extrabold">Akumulasi Poin Pelanggaran Departemen</h2>
+      <p id="deptViolationPeriodInfo" class="text-xs mt-1" style="color:var(--mut)">Rekap akumulasi poin per departemen (skala input 1–10 poin; ambang Warning: 10–19 poin, Kritis: 20+ poin).</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <select id="publicViolationPeriodSel" class="inp" style="width:auto;padding:.45rem .75rem;font-size:.8rem;font-weight:700" aria-label="Filter periode poin pelanggaran"></select>
+    </div>
+  </div>
+  <div class="card mt-6 wrap">
+    <table class="w-full text-sm min-w-[460px]">
+      <thead style="color:var(--mut)">
+        <tr class="text-left text-xs uppercase tracking-wider">
+          <th class="p-4">Departemen</th>
+          <th class="p-4 text-right">Jumlah Point</th>
+          <th class="p-4">Status Peringatan</th>
+        </tr>
+      </thead>
+      <tbody id="tblDeptViolation"></tbody>
+    </table>
+  </div>
+</section>
+</main>
+<footer class="max-w-6xl mx-auto px-4 py-8 text-xs flex flex-wrap items-center justify-between gap-2" style="color:var(--mut);border-top:1px solid var(--line)">
+  <span>&copy; Sudirman Hill Residences &middot; Health, Safety &amp; Environment</span>
+  <span>Portal Keselamatan Internal</span>
+</footer>
+
+<!-- Toast notifikasi -->
+<div id="toast" role="status" class="fixed z-50 left-1/2 -translate-x-1/2 px-5 py-3 rounded-full font-bold text-sm shadow-xl text-center max-w-[92vw]" style="top:calc(1rem + env(safe-area-inset-top,0px));opacity:0;transition:opacity .3s;pointer-events:none;background:var(--amb);color:var(--onamb)"></div>
+
+<!-- Dialog formulir layanan -->
+<dialog id="dlg">
+  <div class="p-6 sm:p-8">
+    <div class="flex justify-between items-start gap-4">
+      <h3 id="dT" class="serif text-2xl font-extrabold"></h3>
+      <button id="dX" type="button" class="text-2xl leading-none cursor-pointer px-2" aria-label="Tutup">&times;</button>
+    </div>
+    <form id="frm" class="pb-2"></form>
+  </div>
+</dialog>
+
+<!-- Dialog login & dashboard admin -->
+<dialog id="dlgAdmin" class="dlg-wide">
+  <div class="p-6 sm:p-8">
+    <div class="flex justify-between items-start gap-4">
+      <div>
+        <h3 class="serif text-2xl font-extrabold">Admin Portal Keselamatan</h3>
+        <p id="adminSub" class="text-xs mt-1" style="color:var(--mut)">Masuk menggunakan password admin untuk membuka dashboard.</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btnAdminRefresh" type="button" class="hidden px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer" style="border:1px solid var(--line);background:var(--card);color:var(--amb)">&#8635; Sinkron Sheet</button>
+        <button id="btnAdminLogout" type="button" class="hidden px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer" style="border:1px solid var(--line);background:var(--inp);color:var(--mut)">Keluar</button>
+        <button id="dAdminX" type="button" class="text-2xl leading-none cursor-pointer px-2" aria-label="Tutup">&times;</button>
+      </div>
+    </div>
+
+    <form id="adminLoginFrm" class="mt-5 p-5 rounded-2xl space-y-3" style="background:var(--inp);border:1px solid var(--line)">
+      <div class="serif text-lg font-extrabold" style="color:var(--amb)">Login Password Admin</div>
+      <div>
+        <label class="lbl" style="margin-top:.25rem">Password</label>
+        <input id="adminPassInp" type="password" class="inp" placeholder="Masukkan password admin" autocomplete="current-password" required>
+      </div>
+      <p id="adminLoginErr" class="text-xs font-bold" style="color:var(--red)"></p>
+      <button id="btnAdminLoginSubmit" type="submit" class="w-full py-3 rounded-xl font-extrabold cursor-pointer" style="background:var(--amb);color:var(--onamb)">Masuk</button>
+    </form>
+
+    <div id="adminEmptyDash" class="hidden mt-5 rounded-2xl p-6 sm:p-8 min-h-[68vh]" style="background:var(--inp);border:1px solid var(--line)"></div>
+  </div>
+</dialog>
+
+<!-- Area khusus cetak / simpan PDF laporan bulanan terpadu -->
+<div id="printReportSheet" aria-hidden="true"></div>
+
+<script>
+// Konfigurasi kontak email tujuan, kontak darurat, dan helper UI
+var INCIDENT_EMAILS = [
+  "hse.sudirmanhill@gmail.com",
+  "tr.sudhilljakarta@gmail.com"
+];
+var SPREADSHEET_ID = "1qRRJK7ZQd90RnjKjc0PbiscgjLncCj2vXWF_qm1qUdc";
+var GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbw021fLnm2IkChIoBW5UE886MBRd8TR_eGb8gOje6BLtTfyEvpazK8v6hpZxZKwU2o2/exec";
+var $ = function(s) { return document.querySelector(s); };
+
+var hasNativeGas = function() {
+  return typeof google !== "undefined" && google.script && google.script.run;
+};
+
+var isGasEnv = function() {
+  return Boolean(hasNativeGas() || GAS_WEB_APP_URL);
+};
+
+var ld = function(k, d) {
+  try {
+    var parsed = JSON.parse(localStorage.getItem(k));
+    return parsed !== null && parsed !== undefined ? parsed : d;
+  } catch (e) {
+    return d;
+  }
+};
+var sv = function(k, v) {
+  try {
+    localStorage.setItem(k, JSON.stringify(v));
+  } catch (e) {}
+};
+
+var ADMIN_PASSCODE_KEY = "shr_admin_passcode_v1";
+var ADMIN_PASSCODE = ld(ADMIN_PASSCODE_KEY, "hse2026");
+
+var DEPARTMENTS = [
+  "Building Manager",
+  "Operasional",
+  "Engineering",
+  "Pool Attendant",
+  "Receptionist",
+  "Tenant Relations",
+  "HR & GA",
+  "HSE",
+  "Finance",
+  "Security",
+  "Housekeeping",
+  "Landscape",
+  "Pest Control",
+  "Parking"
+];
+
+// Daftar departemen penyerah limbah B3: mengikuti departemen insiden kecelakaan + Hotel
+var B3_DEPARTMENTS = DEPARTMENTS.concat(["Hotel"]);
+
+var VIOLATION_POINT_MIN = 1;
+var VIOLATION_POINT_MAX = 10;
+var DEPT_WARNING_THRESHOLD = 10;
+var DEPT_CRITICAL_THRESHOLD = 20;
+
+var VIOLATION_DEPARTMENTS = [
+  "Engineering",
+  "Housekeeping",
+  "Landscape",
+  "Pest Control",
+  "Pool Attendant"
+];
+
+var DEFAULT_PTW = [
+  { id: "DEMO-1", n: "Budi Santoso (Engineering)", pemohon: "Budi Santoso", dept: "Engineering", wa: "081234567890", j: "Pekerjaan Listrik \u00b7 Ruang Panel Utama", jenis: "Pekerjaan Listrik", lokasi: "Ruang Panel Utama", deskripsiPekerjaan: "Pengecekan koneksi busbar dan pengukuran arus beban pada panel distribusi utama.", t: "2026-11-26", selesai: "2026-11-26", jm: "09:00", js: "12:00", jam: "09:00 - 12:00 WIB", tim: "Budi Santoso\nAsep Hidayat", tahap: "Isolasi panel, pengujian tahanan isolasi, dan perbaikan terminal.", jsaAktivitas: "1. Matikan breaker utama\n2. Pasang gembok LOTO", jsaBahaya: "Sengatan listrik & busur api", jsaPengendalian: "Gunakan sarung tangan isolasi & face shield", jsaPj: "Hendra Wijaya", d: "2026-11-26T08:30:00.000Z", s: "Disetujui" },
+  { id: "DEMO-2", n: "Rina Wijaya (Pest Control)", pemohon: "Rina Wijaya", dept: "Pest Control", wa: "081298765432", j: "Pekerjaan Pengasapan Nyamuk (Fogging) \u00b7 Basement B1", jenis: "Pekerjaan Pengasapan Nyamuk (Fogging)", lokasi: "Basement B1", deskripsiPekerjaan: "Pengendalian vektor nyamuk secara berkala di area parkir basement.", t: "2026-11-25", selesai: "2026-11-25", jm: "14:00", js: "16:00", jam: "14:00 - 16:00 WIB", tim: "Rina Wijaya\nTaufik Rahman", tahap: "Penutupan ventilasi area, pengasapan bertahap, dan ventilasi ulang.", jsaAktivitas: "1. Cek alat thermal fogger\n2. Fogging area parkir B1", jsaBahaya: "Terhirup uap insektisida", jsaPengendalian: "Gunakan respirator catridge & info ke penghuni", jsaPj: "Dian Pratama", d: "2026-11-25T14:15:00.000Z", s: "Analisa Dokumen Oleh Tim HSE" },
+  { id: "DEMO-3", n: "Dedi Kurniawan (Kontraktor HVAC)", pemohon: "Dedi Kurniawan", dept: "Kontraktor HVAC", wa: "085611223344", j: "Pekerjaan di Ketinggian \u00b7 Rooftop Tower A", jenis: "Pekerjaan di Ketinggian", lokasi: "Rooftop Tower A", deskripsiPekerjaan: "Perawatan rutin unit cooling tower dan pengecekan fan belt di atap gedung.", t: "2026-11-24", selesai: "2026-11-24", jm: "10:00", js: "13:00", jam: "10:00 - 13:00 WIB", tim: "Dedi Kurniawan\nWahyu Saputra", tahap: "Pemeriksaan anchor, pemasangan full body harness, dan servis unit chiller.", jsaAktivitas: "1. Pasang lifeline\n2. Servis kipas & katup chiller", jsaBahaya: "Jatuh dari ketinggian", jsaPengendalian: "Wajib full body harness & barikade area", jsaPj: "Rudi Hartono", d: "2026-11-24T10:00:00.000Z", s: "Selesai" }
+];
+
+var DEFAULT_INCIDENTS = [
+  { id: "INC-DEMO-1", d: "2026-11-26T09:10:00.000Z", nama: "Adi Nugroho", dept: "Engineering", korban: "Siti Rahma", unit: "Unit A-1805", lokasi: "Ruang Pompa Basement", stat: "Luka Ringan", dur: "20 menit", kronologi: "Petugas sedang membuka katup jalur air dan tangan tersentuh sisi tajam bracket.", desk: "Tergores ringan pada telapak tangan saat membuka tutup katup; dibersihkan dengan cairan antiseptik dan ditutup kasa.", p3k: "- Kasa steril (Qty: 2)\n- Antiseptik (Qty: 1)", fotoName: "", fotoDataUrl: "", fotoUrl: "" },
+  { id: "INC-DEMO-2", d: "2026-11-25T16:40:00.000Z", nama: "Bagus Pratama", dept: "Housekeeping", korban: "Joko Susilo", unit: "Karyawan", lokasi: "Koridor Lantai 12 Tower A", stat: "Luka Berat", dur: "35 menit", kronologi: "Korban melintas di area koridor yang baru dipel dan terpeleset hingga pergelangan kaki terkilir.", desk: "Terpeleset lantai basah dan mengalami nyeri hebat pada pergelangan kaki; dilakukan immobilisasi awal dan pendampingan medis.", p3k: "- Perban elastis (Qty: 2)\n- Kompres dingin (Qty: 1)", fotoName: "penanganan_lt12.jpg", fotoDataUrl: "", fotoUrl: "" },
+  { id: "INC-DEMO-3", d: "2026-11-24T11:20:00.000Z", nama: "Fajar Sidik", dept: "Security", korban: "Maya Lestari", unit: "Room B-0712", lokasi: "Pos Utama Lobby", stat: "Rujukan Rumah Sakit", dur: "30 menit", kronologi: "Korban datang ke lobby dan mengeluhkan pusing mendadak serta lemas sebelum duduk di area tunggu.", desk: "Mengalami pusing berat dan lemas mendadak di area lobby; diberikan pertolongan pertama dan dirujuk ke rumah sakit terdekat.", p3k: "- Minyak kayu putih (Qty: 1)", fotoName: "", fotoDataUrl: "", fotoUrl: "" }
+];
+
+var DEFAULT_VIOLATIONS = [
+  { id: "VIO-DEMO-1", d: "2026-11-26T08:15:00.000Z", waktu: "08:15 WIB", tanggal: "2026-11-26", pelanggar: "Agus Setiawan", dept: "Engineering", lokasi: "Ruang Panel Utama Basement", jenis: "Tidak menggunakan sarung tangan isolasi saat pemeriksaan panel", poin: 6, fotoName: "panel_loto.jpg", fotoDataUrl: "", fotoUrl: "" },
+  { id: "VIO-DEMO-2", d: "2026-11-25T10:30:00.000Z", waktu: "10:30 WIB", tanggal: "2026-11-25", pelanggar: "Herianto", dept: "Engineering", lokasi: "Rooftop Tower A", jenis: "Tidak memasang rambu peringatan area kerja sementara", poin: 5, fotoName: "", fotoDataUrl: "", fotoUrl: "" },
+  { id: "VIO-DEMO-3", d: "2026-11-24T13:45:00.000Z", waktu: "13:45 WIB", tanggal: "2026-11-24", pelanggar: "Sari Wulandari", dept: "Housekeeping", lokasi: "Koridor Lantai 12 Tower A", jenis: "Tidak meletakkan signage lantai licin saat pengepelan koridor", poin: 4, fotoName: "lantai_lt12.jpg", fotoDataUrl: "", fotoUrl: "" },
+  { id: "VIO-DEMO-4", d: "2026-11-23T15:00:00.000Z", waktu: "15:00 WIB", tanggal: "2026-11-23", pelanggar: "Rudi Santoso", dept: "Landscape", lokasi: "Taman Samping Kolam Renang", jenis: "Tidak memakai kacamata pelindung saat pemangkasan pohon", poin: 3, fotoName: "", fotoDataUrl: "", fotoUrl: "" }
+];
+
+var DEFAULT_B3_WASTE = [
+  { id: "B3-DEMO-1", d: "2026-11-26T10:15:00.000Z", tanggal: "2026-11-26", jam: "10:15 WIB", nama: "Wahyu Hidayat", dept: "Engineering", jenisLimbah: "Lampu TL / LED Bekas & Baterai Bekas", sumberLimbah: "Perawatan lampu & UPS gedung", bentukLimbah: "Padat", jumlahKg: 4.5 },
+  { id: "B3-DEMO-2", d: "2026-11-25T13:30:00.000Z", tanggal: "2026-11-25", jam: "13:30 WIB", nama: "Dewi Anggraini", dept: "Housekeeping", jenisLimbah: "Kemasan Bekas Bahan Kimia Pembersih", sumberLimbah: "Pembersihan area umum & unit", bentukLimbah: "Padat", jumlahKg: 6.2 },
+  { id: "B3-DEMO-3", d: "2026-11-24T15:00:00.000Z", tanggal: "2026-11-24", jam: "15:00 WIB", nama: "Rizky Pratama", dept: "Hotel", jenisLimbah: "Minyak Jelantah / Limbah Dapur & Kemasan B3", sumberLimbah: "Operasional dapur & fasilitas hotel", bentukLimbah: "Cair", jumlahKg: 12.0 }
+];
+
+var INCIDENT_STATUS_OPTIONS = [
+  "Luka Ringan",
+  "Luka Berat",
+  "Rujukan Rumah Sakit"
+];
+
+var INCIDENT_STATUS_COLORS = {
+  "Luka Ringan": "#22c55e",
+  "Luka Berat": "#f97316",
+  "Rujukan Rumah Sakit": "#ef4444"
+};
+
+var HOT_WORK_CHECKLIST_ITEMS = [
+  "Apakah mesin las & peralatannya dalam kondisi baik",
+  "Apakah alat potong (oxy-acetilne/listrik) dalam keadaan baik",
+  "Apakah semua sumber api telah dijauhkan, diisolir & dimatikan",
+  "Apakah mesin / peralatan yang digunakan telah diperiksa & dalam kondisi baik",
+  "Apakah aliran listrik (jika ada & berbahaya) sudah dimatikan/diputus & dipasang tanda",
+  "Apakah ada kegiatan di lokasi lain yang berhubungan dengan pekerjaan ini",
+  "Apakah seluruh peralatan & lokasi sudah diamankan & ditutup / diisolasi (covering)",
+  "Apakah SOP telah tersedia",
+  "Apakah Teknisi telah terlatih (mengerti & paham akan tugasnya)",
+  "Apakah Teknisi dalam kondisi fit (sehat)",
+  "Apakah terdapat Teknisi Pembantu (Helper), Supervisor & Pengawas",
+  "Apakah seluruh personil mengetahui, mengerti & memahami tugas & tanggungjawabnya",
+  "Apakah Safety Briefing telah dilakukan",
+  "Apakah seluruh personil telah mengetahui bahaya-bahaya khusus dalam pekerjaan ini serta cara pencegahan& penanggulangannya",
+  "Apakah alat pelindung diri sudah lengkap & digunakan",
+  "Apakah seluruh peralatan pengaman & tindakan pengamanan sudah dilakukan",
+  "Apakah alat-alat keadaan darurat dalam kondisi stand-by (Emergency Equipment)",
+  "Apakah Fire Fighting Protection dalam kondisi stand-by",
+  "Apakah Alat Pemadam Api Ringan (APAR) 4 Kg sudah disiapkan",
+  "Apakah pembatas (Safety Barrier) sudah dipasang",
+  "Apakah tanda pemberitahuan sudah dipasang",
+  "Apakah peralatan & tempat kerja sudah bersih dari bahan yang mudah terbakar atau bahan berbahaya lainnya (Lokasi Clear)",
+  "Apakah keadaan ruangan / cuaca baik",
+  "Apakah ventilasi cukup memadai & aman",
+  "Apakah pekerjaan dapat dilaksanakan dengan aman"
+];
+
+var HEIGHT_WORK_CHECKLIST_ITEMS = [
+  "Apakah bahan & konstruksi yang dinaiki masih dalam keadaan baik & kuat",
+  "Pengikat / clamp penyangga lengkap, kuat & baik",
+  "Apakah \u2018body harness\u2019 & \u2018safety rope\u2019 dalam keadaan baik",
+  "Apakah tangga / scaffolding dalam kondisi baik & kokoh",
+  "Apakah mesin / peralatan yang digunakan telah diperiksa & dalam kondisi baik",
+  "Apakah aliran listrik (jika ada & berbahaya) sudah dimatikan/diputus & dipasang tanda",
+  "Apakah ada kegiatan di lokasi lain yang berhubungan dengan pekerjaan ini",
+  "Apakah seluruh peralatan & lokasi sudah diamankan & ditutup / diisolasi (covering)",
+  "Apakah SOP telah tersedia",
+  "Apakah Teknisi telah terlatih (mengerti & paham akan tugasnya)",
+  "Apakah Teknisi dalam kondisi fit (sehat)",
+  "Apakah terdapat Teknisi Pembantu (Helper), Supervisor & Pengawas",
+  "Apakah seluruh personil mengetahui, mengerti & memahami tugas & tanggungjawabnya",
+  "Apakah Safety Briefing telah dilakukan",
+  "Apakah seluruh personil telah mengetahui bahaya-bahaya khusus dalam pekerjaan ini serta cara pencegahan& penanggulangannya",
+  "Apakah alat pelindung diri sudah lengkap & digunakan",
+  "Apakah seluruh peralatan pengaman & tindakan pengamanan sudah dilakukan",
+  "Apakah alat-alat keadaan darurat dalam kondisi stand-by (Emergency Equipment)",
+  "Apakah Fire Fighting Protection dalam kondisi stand-by",
+  "Apakah Alat Pemadam Api Ringan (APAR) 4 Kg sudah disiapkan",
+  "Apakah pembatas (Safety Barrier) sudah dipasang",
+  "Apakah tanda pemberitahuan sudah dipasang",
+  "Apakah peralatan & tempat kerja sudah bersih dari bahan yang mudah terbakar atau bahan berbahaya lainnya (Lokasi Clear)",
+  "Apakah keadaan ruangan / cuaca baik",
+  "Apakah ventilasi cukup memadai & aman",
+  "Apakah pekerjaan dapat dilaksanakan dengan aman"
+];
+
+var CONFINED_SPACE_CHECKLIST_ITEMS = [
+  "Apakah O2 di dalam ruangan udara cukup memadai",
+  "Apakah ada gas lain yang dapat membahayakan",
+  "Apakah alat bantu pernapasan tersedia di lokasi & personil mengerti cara penggunaannya",
+  "Apakah mesin / peralatan yang digunakan telah diperiksa & dalam kondisi baik",
+  "Apakah aliran listrik (jika ada & berbahaya) sudah dimatikan/diputus & dipasang tanda",
+  "Apakah ada kegiatan di lokasi lain yang berhubungan dengan pekerjaan ini",
+  "Apakah seluruh peralatan & lokasi sudah diamankan & ditutup / diisolasi (covering)",
+  "Apakah SOP telah tersedia",
+  "Apakah Teknisi telah terlatih (mengerti & paham akan tugasnya)",
+  "Apakah Teknisi dalam kondisi fit (sehat)",
+  "Apakah terdapat Teknisi Pembantu (Helper), Supervisor & Pengawas",
+  "Apakah seluruh personil mengetahui, mengerti & memahami tugas & tanggungjawabnya",
+  "Apakah Safety Briefing telah dilakukan",
+  "Apakah seluruh personil telah mengetahui bahaya-bahaya khusus dalam pekerjaan ini serta cara pencegahan& penanggulangannya",
+  "Apakah alat pelindung diri sudah lengkap & digunakan",
+  "Apakah seluruh peralatan pengaman & tindakan pengamanan sudah dilakukan",
+  "Apakah alat-alat keadaan darurat dalam kondisi stand-by (Emergency Equipment)",
+  "Apakah Fire Fighting Protection dalam kondisi stand-by",
+  "Apakah Alat Pemadam Api Ringan (APAR) 4 Kg sudah disiapkan",
+  "Apakah pembatas (Safety Barrier) sudah dipasang",
+  "Apakah tanda pemberitahuan sudah dipasang",
+  "Apakah peralatan & tempat kerja sudah bersih dari bahan yang mudah terbakar atau bahan berbahaya lainnya (Lokasi Clear)",
+  "Apakah keadaan ruangan / cuaca baik",
+  "Apakah ventilasi cukup memadai & aman",
+  "Apakah pekerjaan dapat dilaksanakan dengan aman"
+];
+
+var ELECTRICAL_WORK_CHECKLIST_ITEMS = [
+  "Apakah aliran listrik (jika ada & berbahaya) sudah dimatikan/diputus & dipasang tanda",
+  "Apakah peralatan listrik sudah diisolasi (covering)",
+  "Apakah mesin / peralatan yang digunakan telah diperiksa & dalam kondisi baik",
+  "Apakah aliran listrik (jika ada & berbahaya) sudah dimatikan/diputus & dipasang tanda",
+  "Apakah ada kegiatan di lokasi lain yang berhubungan dengan pekerjaan ini",
+  "Apakah seluruh peralatan & lokasi sudah diamankan & ditutup / diisolasi (covering)",
+  "Apakah SOP telah tersedia",
+  "Apakah Teknisi telah terlatih (mengerti & paham akan tugasnya)",
+  "Apakah Teknisi dalam kondisi fit (sehat)",
+  "Apakah terdapat Teknisi Pembantu (Helper), Supervisor & Pengawas",
+  "Apakah seluruh personil mengetahui, mengerti & memahami tugas & tanggungjawabnya",
+  "Apakah Safety Briefing telah dilakukan",
+  "Apakah seluruh personil telah mengetahui bahaya-bahaya khusus dalam pekerjaan ini serta cara pencegahan& penanggulangannya",
+  "Apakah alat pelindung diri sudah lengkap & digunakan",
+  "Apakah seluruh peralatan pengaman & tindakan pengamanan sudah dilakukan",
+  "Apakah alat-alat keadaan darurat dalam kondisi stand-by (Emergency Equipment)",
+  "Apakah Fire Fighting Protection dalam kondisi stand-by",
+  "Apakah Alat Pemadam Api Ringan (APAR) 4 Kg sudah disiapkan",
+  "Apakah pembatas (Safety Barrier) sudah dipasang",
+  "Apakah tanda pemberitahuan sudah dipasang",
+  "Apakah peralatan & tempat kerja sudah bersih dari bahan yang mudah terbakar atau bahan berbahaya lainnya (Lokasi Clear)",
+  "Apakah keadaan ruangan / cuaca baik",
+  "Apakah ventilasi cukup memadai & aman",
+  "Apakah pekerjaan dapat dilaksanakan dengan aman"
+];
+
+var FOGGING_WORK_CHECKLIST_ITEMS = [
+  "Insektisida berizin Kementan",
+  "MSDS tersedia di lokasi",
+  "mesin bebas kebocoran.",
+  "Operator memakai APD lengkap (respirator, earmuff, goggles, sarung tangan) & APAR standby.",
+  "Smoke detector / alarm kebakaran area indoor sudah di-bypass sementara (jika di dalam gedung).",
+  "Penghuni/hewan sudah dievakuasi, makanan tertutup rapat, dan rambu peringatan terpasang."
+];
+
+var CRITICAL_ROOM_CHECKLIST_ITEMS = [
+  "Seluruh pekerja telah mengikuti Safety Induction khusus area kritikal.",
+  "APD standar dan khusus tersedia serta layak pakai (sepatu safety anti-statis/ESD, helm, kacamata pelindung, sarung tangan isolasi, earplug jika bising).",
+  "LOTO (Lock Out Tag Out) siap diterapkan (jika bekerja pada sistem kelistrikan atau mekanikal berenergi).",
+  "APAR (Alat Pemadam Api Ringan) jenis yang sesuai (misalnya CO2 atau Clean Agent untuk ruang elektronik) tersedia di dekat area kerja dan dalam kondisi siap pakai.",
+  "Jalur evakuasi dan pintu darurat dipastikan tidak terhalang material atau peralatan.",
+  "Peralatan dan material yang dibawa masuk sudah dibersihkan dari debu/kotoran (wipe down).",
+  "Dilarang membawa makanan, minuman, bahan mudah terbakar, atau kardus kemasan (karton) ke dalam ruangan.",
+  "Sistem pemadam kebakaran otomatis (seperti FM-200 / Novec 1230 / Pre-action Sprinkler) telah dikoordinasikan statusnya (mode Manual/Bypass sementara oleh teknisi berwenang jika pekerjaan menghasilkan debu/asap/panas, untuk mencegah false alarm / pelepasan gas).",
+  "Pemantauan suhu dan kelembapan ruangan dipastikan tetap berada dalam batas toleransi selama pengerjaan."
+];
+
+var incidentReports = ld("shr_inc_v1", DEFAULT_INCIDENTS.slice());
+var ptw = ld("shr_ptw_v1", DEFAULT_PTW.slice());
+var violationReports = ld("shr_vio_v1", DEFAULT_VIOLATIONS.slice());
+var b3WasteReports = ld("shr_b3_v1", DEFAULT_B3_WASTE.slice());
+
+var SC = {
+  "Disetuji": "#10b981",
+  "Disetujui": "#10b981",
+  "Menunggu konfirmasi": "#f59e0b",
+  "Menunggu Konfirmasi": "#f59e0b",
+  "Analisa dokumen oleh tim hse": "#a855f7",
+  "Analisa Dokumen Oleh Tim HSE": "#a855f7",
+  "Ceklist pekerjaan": "#eab308",
+  "Selesai": "#0ea5e9",
+  "Ditolak": "#f43f5e"
+};
+
+var esc = function(s) {
+  return String(s).replace(/[&<>"]/g, function(c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+  });
+};
+
+// Membersihkan string waktu mentah (termasuk Sat Dec 30 1899 08:00:00 GMT+0707...) menjadi HH:mm
+function cleanJamText(rawVal) {
+  if (!rawVal && rawVal !== 0) return "";
+  var s = String(rawVal).trim();
+  if (!s) return "";
+  var matches = s.match(/\b(\d{1,2})[:.](\d{2})(?::\d{2})?\s*(?:GMT[^\s)]*(?:\s*\([^)]*\))?)?/gi);
+  if (matches && matches.length > 0) {
+    return s.replace(/\b(?:[A-Za-z]{3}\s+[A-Za-z]{3}\s+\d{1,2}\s+\d{4}\s+)?(\d{1,2})[:.](\d{2})(?::\d{2})?(?:\s*GMT[^\s)]*(?:\s*\([^)]*\))?)?/g, function(_, hh, mm) {
+      return String(hh).padStart(2, "0") + ":" + mm;
+    }).replace(/[–—]/g, "-").replace(/\s+/g, " ").trim();
+  }
+  return s.replace(/[–—]/g, "-");
+}
+
+// Menyusun jadwal ringkas dalam 2 baris:
+// Baris 1: tanggal mulai - tanggal selesai
+// Baris 2: jam mulai - jam selesai
+function getPermitScheduleLines(p) {
+  var tMulai = (p && p.t) ? String(p.t).trim() : "-";
+  var tSelesai = (p && p.selesai) ? String(p.selesai).trim() : tMulai;
+  var dateLine = tMulai + " - " + (tSelesai || tMulai);
+
+  var jamLine = "";
+  if (p && (p.jm || p.js)) {
+    var jmClean = cleanJamText(p.jm) || "-";
+    var jsClean = cleanJamText(p.js) || "-";
+    jamLine = jmClean + " - " + jsClean + " WIB";
+  } else if (p && p.jam) {
+    jamLine = cleanJamText(p.jam);
+  }
+  return {
+    dateLine: dateLine,
+    jamLine: jamLine
+  };
+}
+
+function setSyncBadge(text, color) {
+  var b = $("#syncBadge");
+  if (!b) return;
+  b.textContent = text;
+  if (color) b.style.color = color;
+}
+
+function callGasServer(action, payload) {
+  var safePayload = Object.assign({}, payload || {}, { _ts: Date.now() });
+  if (hasNativeGas()) {
+    return new Promise(function(resolve, reject) {
+      try {
+        google.script.run
+          .withSuccessHandler(function(res) {
+            if (res && res.ok === false) {
+              reject(new Error(res.error || "Terjadi kesalahan pada server Apps Script."));
+            } else {
+              resolve(res || { ok: true });
+            }
+          })
+          .withFailureHandler(function(err) {
+            reject(err || new Error("Gagal terhubung ke server Apps Script."));
+          })
+          .apiDispatch(action, safePayload);
+      } catch (e) {
+        reject(e);
+      }
+    });
+  }
+
+  if (!GAS_WEB_APP_URL) {
+    return Promise.resolve({ ok: true, offline: true, adminPassword: ADMIN_PASSCODE });
+  }
+
+  return fetch(GAS_WEB_APP_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ action: action, payload: safePayload }),
+    redirect: "follow"
+  }).then(function(response) {
+    return response.text().then(function(rawText) {
+      var data = null;
+      try {
+        data = rawText ? JSON.parse(rawText) : null;
+      } catch (parseErr) {
+        throw new Error("Respons server bukan JSON. Pastikan fungsi doPost(e) sudah ditambahkan dan Web App Apps Script sudah di-deploy versi baru.");
+      }
+      if (!response.ok) {
+        throw new Error((data && data.error) || ("HTTP " + response.status));
+      }
+      if (data && data.ok === false) {
+        throw new Error(data.error || "Terjadi kesalahan pada server Apps Script.");
+      }
+      return data || { ok: true };
+    });
+  });
+}
+
+async function syncFromGoogleSheets(silent) {
+  if (!isGasEnv()) {
+    setSyncBadge("\u25cf Mode Pratinjau", "var(--mut)");
+    return;
+  }
+  setSyncBadge("\u21bb Sinkron...", "var(--amb)");
+  try {
+    var res = await callGasServer("getAllData", {});
+    if (res && res.ok) {
+      if (typeof res.adminPassword === "string" && res.adminPassword.trim()) {
+        ADMIN_PASSCODE = res.adminPassword.trim();
+        sv(ADMIN_PASSCODE_KEY, ADMIN_PASSCODE);
+      }
+      if (Array.isArray(res.permits)) {
+        ptw = res.permits.map(function(item) {
+          return Object.assign({ ceklist: {} }, item);
+        });
+        sv("shr_ptw_v1", ptw);
+      }
+      if (Array.isArray(res.incidents)) {
+        incidentReports = res.incidents;
+        sv("shr_inc_v1", incidentReports);
+      }
+      if (Array.isArray(res.violations)) {
+        var prevById = {};
+        violationReports.forEach(function(oldItem) {
+          if (oldItem && oldItem.id) prevById[oldItem.id] = oldItem;
+        });
+        violationReports = res.violations.map(function(item) {
+          var prev = (item && item.id && prevById[item.id]) ? prevById[item.id] : null;
+          return Object.assign({
+            fotoDataUrl: (prev && prev.fotoDataUrl) ? prev.fotoDataUrl : "",
+            fotoUrl: ""
+          }, item);
+        });
+        sv("shr_vio_v1", violationReports);
+      }
+      if (Array.isArray(res.b3Waste)) {
+        b3WasteReports = res.b3Waste.map(function(item) {
+          var kgVal = parseFloat(item && item.jumlahKg);
+          if (isNaN(kgVal) || kgVal < 0) kgVal = 0;
+          return Object.assign({}, item, { jumlahKg: kgVal });
+        });
+        sv("shr_b3_v1", b3WasteReports);
+      }
+      render();
+      renderPublicDeptViolationLog();
+      if (adminLoggedIn) renderAdminPermitResponseTable();
+      setSyncBadge("\u25cf Terhubung Sheet", "#10b981");
+      if (!silent) toast("Data berhasil disinkronkan dari Google Sheet.");
+    }
+  } catch (err) {
+    setSyncBadge("\u25cf Offline Cache", "#f59e0b");
+    if (!silent) toast("Gagal menyinkronkan Sheet: " + (err && err.message ? err.message : err), true);
+  }
+}
+
+function render() {
+  var tbl = $("#tbl");
+  if (!tbl) return;
+  if (!ptw.length) {
+    tbl.innerHTML = '<tr style="border-top:1px solid var(--line)"><td colspan="4" class="p-6 text-center text-xs" style="color:var(--mut)">Belum ada data permohonan izin pekerjaan berisiko tinggi.</td></tr>';
+    return;
+  }
+  tbl.innerHTML = ptw.map(function(p) {
+    var col = SC[p.s] || "#888";
+    return '<tr style="border-top:1px solid var(--line)">' +
+      '<td class="p-4 font-bold">' + esc(p.n) + '</td>' +
+      '<td>' + esc(p.j) + '</td>' +
+      '<td>' + esc(p.t) + '</td>' +
+      '<td><span class="px-3 py-1 rounded-full text-xs font-extrabold" style="background:' + col + '22;color:' + col + '">' + esc(p.s) + '</span></td>' +
+      '</tr>';
+  }).join("");
+}
+
+var F = function(l, n, t, req, x) {
+  if (t === undefined) t = "text";
+  if (req === undefined) req = true;
+  if (x === undefined) x = "";
+  return '<label class="lbl">' + l + (req ? "" : " (opsional)") + '</label><input class="inp" name="' + n + '" type="' + t + '" ' + (req ? "required" : "") + " " + x + '>';
+};
+var T = function(l, n, req, ph) {
+  if (req === undefined) req = true;
+  if (ph === undefined) ph = "";
+  return '<label class="lbl">' + l + (req ? "" : " (opsional)") + '</label><textarea class="inp" name="' + n + '" rows="3" ' + (req ? "required" : "") + " " + (ph ? 'placeholder="' + esc(ph) + '"' : "") + '></textarea>';
+};
+var S = function(l, n, arr, req) {
+  if (req === undefined) req = true;
+  return '<label class="lbl">' + l + (req ? "" : " (opsional)") + '</label><select class="inp" name="' + n + '" ' + (req ? "required" : "") + '><option value="" disabled selected>Pilih departemen...</option>' + arr.map(function(a) { return '<option value="' + esc(a) + '">' + esc(a) + '</option>'; }).join("") + '</select>';
+};
+var R = function(l, n, arr) {
+  return '<label class="lbl">' + l + '</label><div class="grid grid-cols-2 sm:grid-cols-3 gap-2">' + arr.map(function(a, i) {
+    return '<label class="opt relative"><input type="radio" name="' + n + '" value="' + esc(a) + '" ' + (i ? "" : "required") + '><span>' + esc(a) + '</span></label>';
+  }).join("") + '</div>';
+};
+var ro = function(l, id) {
+  return '<label class="lbl">' + l + ' (otomatis)</label><input class="inp" id="' + id + '" readonly>';
+};
+var btn = function(t, c, f) {
+  if (!c) c = "var(--amb)";
+  if (!f) f = "var(--onamb)";
+  return '<button type="submit" id="frmSubmitBtn" class="w-full mt-6 py-4 rounded-2xl font-extrabold cursor-pointer" style="background:' + c + ';color:' + f + '">' + t + '</button>';
+};
+var hari = function(d) {
+  return d.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+};
+var jam = function(d) {
+  return d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }).replace(".", ":");
+};
+var tanggalIsoLokal = function(d) {
+  var dt = d || new Date();
+  return new Date(dt - dt.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+};
+var fd = function(v) {
+  return v ? new Date(v + "T00:00").toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) : "-";
+};
+
+function buildSimpleIncidentAutotext(d, n) {
+  var waktu = hari(n) + ", " + jam(n) + " WIB";
+  var lines = [
+    "[LAPORAN PENANGANAN KECELAKAAN]",
+    "Sudirman Hill Residences",
+    "------------------------------------",
+    "Waktu      : " + waktu,
+    "Penangan   : " + (d.nama || "-").trim() + " (" + (d.dept || "-").trim() + ")",
+    "Korban     : " + (d.korban || "-").trim(),
+    "Unit/Room  : " + (d.unit || "-").trim(),
+    "Lokasi     : " + (d.lokasi || "-").trim(),
+    "Status     : " + (d.stat || "-").trim(),
+    "Durasi     : " + (d.dur || "-").trim(),
+    "------------------------------------",
+    "Kronologi Kejadian:",
+    (d.kronologi || "-").trim(),
+    "------------------------------------",
+    "Deskripsi Penanganan:",
+    (d.desk || "-").trim()
+  ];
+  if (d.p3k) {
+    lines.push("------------------------------------");
+    lines.push("Pemakaian Alat P3K:");
+    lines.push(d.p3k);
+  }
+  if (d.fotoName) {
+    lines.push("Lampiran   : " + d.fotoName);
+  }
+  return lines.join("\n");
+}
+
+function buildIncidentMailtoUrl(d, msg, n) {
+  var waktuSingkat = hari(n) + " " + jam(n) + " WIB";
+  var locInfo = d.lokasi ? (" - " + d.lokasi) : "";
+  var subject = "[PENANGANAN INSIDEN] " + (d.stat || "Insiden Kecelakaan") + " - " + (d.korban || "Korban") + locInfo + " (" + (d.unit || waktuSingkat) + ")";
+  return "mailto:" + INCIDENT_EMAILS.join(",") +
+    "?subject=" + encodeURIComponent(subject) +
+    "&body=" + encodeURIComponent(msg);
+}
+
+var FORMS = {
+  ptw: {
+    t: "Izin Pekerjaan Berisiko Tinggi",
+    h: function() {
+      return '<p class="text-xs mt-1" style="color:var(--mut)">Lengkapi seluruh informasi pekerjaan dan Job Safety Analysis (JSA).</p>' +
+        '<div class="grid sm:grid-cols-2 gap-x-3">' +
+        F("Tanggal Mulai Pekerjaan", "mulai", "date") +
+        F("Tanggal Selesai Pekerjaan", "selesai", "date") +
+        F("Jam Mulai", "jm", "time") +
+        F("Jam Selesai", "js", "time") +
+        '</div>' +
+        R("Jenis Pekerjaan (pilih salah satu)", "jenis", ["Pekerjaan Panas", "Pekerjaan di Ketinggian", "Pekerjaan di Ruang Terbatas", "Pekerjaan Listrik", "Pekerjaan Pengasapan Nyamuk (Fogging)", "Pekerjaan di Ruang Kritis"]) +
+        F("Lokasi Pekerjaan", "lokasi", "text", true, 'placeholder="Contoh: Tower A Lantai 15 / Ruang Panel Utama"') +
+        T("Deskripsi Pekerjaan", "deskripsiPekerjaan", true, "Jelaskan ringkasan pekerjaan yang akan dilaksanakan") +
+        F("Nama Pemohon", "nama") +
+        F("Departemen / Kontraktor", "dept") +
+        F("Nomor WhatsApp Pemohon", "wa", "tel", true, 'placeholder="08xxxxxxxxxx"') +
+        '<label class="lbl">Anggota Pekerja</label><div class="flex gap-2"><input id="mIn" class="inp" placeholder="Ketik nama pekerja, lalu tekan Tambah" autocomplete="off"><button type="button" id="mAdd" class="px-4 rounded-xl font-extrabold shrink-0 cursor-pointer" style="background:var(--amb);color:var(--onamb)">+ Tambah</button></div><ul id="mList" class="mt-3 flex flex-wrap gap-2"></ul><input type="hidden" name="tim" id="mVal">' +
+        T("Tahapan Pekerjaan", "tahap") +
+        '<div class="mt-5 p-4 rounded-2xl" style="background:var(--inp);border:1px solid var(--line)">' +
+        '<div class="serif text-base font-extrabold" style="color:var(--amb)">Job Safety Analysis (JSA)</div>' +
+        '<p class="text-xs mt-1" style="color:var(--mut)">Lengkapi keempat bagian analisis keselamatan kerja di bawah ini secara berurutan.</p>' +
+        '<label class="lbl">1. Aktivitas</label>' +
+        '<p class="text-[11px] mb-1.5" style="color:var(--mut)">Buat daftar semua tugas yang dibutuhkan untuk menjalankan aktivitas sesuai urutan.</p>' +
+        '<textarea class="inp" name="jsaAktivitas" rows="3" required placeholder="Contoh:\n1. Persiapan alat dan isolasi area kerja\n2. Pemasangan scaffolding / tangga kerja\n3. Pelaksanaan pekerjaan utama"></textarea>' +
+        '<label class="lbl">2. Bahaya</label>' +
+        '<p class="text-[11px] mb-1.5" style="color:var(--mut)">Buat daftar semua bahaya yang dapat menyebabkan cedera ketika melakukan tugas.</p>' +
+        '<textarea class="inp" name="jsaBahaya" rows="3" required placeholder="Contoh:\n- Terjatuh dari ketinggian\n- Tersengat aliran listrik\n- Tertimpa material / peralatan kerja"></textarea>' +
+        '<label class="lbl">3. Langkah Pengendalian Bahaya</label>' +
+        '<p class="text-[11px] mb-1.5" style="color:var(--mut)">Buat daftar langkah-langkah pengendalian untuk mengeliminasi atau meminimalisir risiko cedera dari bahaya yang ditemukan.</p>' +
+        '<textarea class="inp" name="jsaPengendalian" rows="3" required placeholder="Contoh:\n- Gunakan full body harness &amp; kaitkan pada lifeline\n- LOTO / matikan sumber listrik sebelum bekerja\n- Pasang barikade dan rambu peringatan area kerja"></textarea>' +
+        '<label class="lbl">4. Siapa yang Bertanggung Jawab?</label>' +
+        '<p class="text-[11px] mb-1.5" style="color:var(--mut)">Tulis nama orang yang bertanggung jawab (supervisor atau di atasnya) untuk memastikan langkah-langkah pengendalian berjalan.</p>' +
+        '<input class="inp" name="jsaPj" type="text" required placeholder="Nama Supervisor / Penanggung Jawab Lapangan">' +
+        '</div>' +
+        '<p id="err" class="text-sm font-bold mt-3" style="color:var(--red)"></p>' +
+      btn("Kirim Permohonan") +
+      '<p class="text-xs mt-3 text-center" style="color:var(--mut)">Data tersimpan otomatis ke Google Sheet &amp; email notifikasi dikirim ke tim HSE.</p>';
+    },
+    s: function(d) {
+      return "\u26d1\ufe0f *PERMOHONAN IZIN KERJA BERISIKO TINGGI*\n_Sudirman Hill Residences \u00b7 HSE_\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\ud83d\udd27 *" + d.jenis + "*\n\ud83d\udccd Lokasi: " + d.lokasi + "\n\ud83d\udcdd Deskripsi: " + (d.deskripsiPekerjaan || "-") + "\n\ud83d\udcc5 " + d.mulai + " - " + d.selesai + "\n\ud83d\udd52 " + d.jm + " - " + d.js + " WIB\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\ud83d\udc64 " + d.nama + " (" + d.dept + ")\n\ud83d\udcf1 " + d.wa;
+    }
+  },
+  inc: {
+    t: "Penanganan Insiden Kecelakaan",
+    h: function() {
+      return '<div class="grid sm:grid-cols-2 gap-x-3">' + ro("Hari / Tanggal", "aD") + ro("Jam Kejadian", "aJ") + '</div>' +
+        F("Nama Petugas Penangan", "nama") +
+        R("Departemen Penangan (pilih salah satu)", "dept", DEPARTMENTS) +
+        F("Nama Korban", "korban") +
+        F("Unit / Room Korban", "unit") +
+        F("Lokasi Kecelakaan", "lokasi", "text", true, 'placeholder="Contoh: Koridor Lantai 12 Tower A / Area Kolam Renang"') +
+        R("Status Korban (pilih salah satu)", "stat", ["Luka Ringan", "Luka Berat", "Rujukan Rumah Sakit"]) +
+        F("Durasi Penanganan", "dur", "text", true, 'placeholder="Contoh: 25 menit"') +
+        T("Kronologi Kejadian", "kronologi", true, "Jelaskan urutan kejadian sebelum dan saat insiden terjadi") +
+        T("Deskripsi Penanganan Insiden Kecelakaan", "desk") +
+        '<label class="lbl">Pemakaian Alat P3K (opsional)</label>' +
+        '<div class="grid grid-cols-1 sm:grid-cols-[1fr_7.5rem_auto] gap-2">' +
+        '<input id="p3kItemIn" class="inp" placeholder="Isi P3K (contoh: Kasa steril / Plester)" autocomplete="off">' +
+        '<input id="p3kQtyIn" class="inp" type="number" min="1" step="1" placeholder="Qty" autocomplete="off">' +
+        '<button type="button" id="p3kAdd" class="px-4 py-3 sm:py-0 rounded-xl font-extrabold shrink-0 cursor-pointer" style="background:var(--amb);color:var(--onamb)">+ Tambah</button>' +
+        '</div>' +
+        '<ul id="p3kList" class="mt-3 flex flex-col gap-2"></ul>' +
+        '<input type="hidden" name="p3k" id="p3kVal">' +
+        F("Foto Saat Penanganan", "foto", "file", false, 'accept="image/*" capture="environment"') +
+        '<div id="incFotoPreviewWrap" class="hidden mt-2 p-2 rounded-xl" style="background:var(--inp);border:1px solid var(--line)">' +
+        '<div class="text-[11px] font-bold mb-1.5" style="color:var(--mut)">Pratinjau Foto Saat Penanganan:</div>' +
+        '<img id="incFotoPreviewImg" alt="Pratinjau Foto Penanganan" class="max-h-40 rounded-lg object-contain">' +
+        '</div>' +
+        '<p id="err" class="text-sm font-bold mt-3" style="color:var(--red)"></p>' +
+        btn("Kirim Laporan");
+    },
+    s: function(d, n) {
+      return buildSimpleIncidentAutotext(d, n);
+    }
+  },
+  b3: {
+    t: "Penyerahan Sampah Limbah B3",
+    h: function() {
+      return '<div class="grid sm:grid-cols-2 gap-x-3">' +
+        ro("Tanggal", "b3D") +
+        ro("Jam", "b3J") +
+        '</div>' +
+        F("Nama", "nama", "text", true, 'placeholder="Masukkan nama penyerah limbah B3"') +
+        R("Departemen Penyerah (pilih salah satu)", "dept", B3_DEPARTMENTS) +
+        F("Jenis Limbah B3", "jenisLimbah", "text", true, 'placeholder="Contoh: Lampu TL bekas, baterai bekas, majun terkontaminasi"') +
+        F("Sumber Limbah B3", "sumberLimbah", "text", true, 'placeholder="Contoh: Engineering, Housekeeping, Hotel, Area Operasional"') +
+        R("Bentuk Limbah B3 (pilih salah satu)", "bentukLimbah", ["Padat", "Cair", "Sludge / Lumpur", "Gas / Aerosol"]) +
+        '<label class="lbl">Jumlah Limbah B3 Diserahkan (Kg)</label>' +
+        '<div class="relative flex items-center">' +
+        '<input class="inp" name="jumlahLimbahKg" type="number" min="0.01" max="100000" step="0.01" required placeholder="Contoh: 5.5" style="padding-right:3.5rem">' +
+        '<span class="absolute right-3.5 text-xs font-extrabold" style="color:var(--amb)">Kg</span>' +
+        '</div>' +
+        '<p class="text-[11px] mt-1" style="color:var(--mut)">Jumlah limbah B3 diserahkan hanya terhitung dalam satuan Kg.</p>' +
+        '<p id="err" class="text-sm font-bold mt-3" style="color:var(--red)"></p>' +
+        btn("Kirim Penyerahan Limbah B3");
+    }
+  }
+};
+
+var dlg = $("#dlg");
+var frm = $("#frm");
+var cur = null;
+var tick = null;
+var members = [];
+var drawM = function() {};
+var p3kItems = [];
+var drawP3k = function() {};
+var currentIncidentFotoDataUrl = "";
+
+function extractFormPayload(formEl) {
+  var fdObj = new FormData(formEl);
+  var d = {};
+  fdObj.forEach(function(val, key) {
+    if (typeof File !== "undefined" && val instanceof File) {
+      d[key + "Name"] = val.name || "";
+    } else {
+      d[key] = val;
+    }
+  });
+  return d;
+}
+
+function validateIncData(d) {
+  var need = {
+    nama: "Nama Petugas Penangan",
+    korban: "Nama Korban",
+    unit: "Unit / Room Korban",
+    lokasi: "Lokasi Kecelakaan",
+    dur: "Durasi Penanganan",
+    kronologi: "Kronologi Kejadian",
+    desk: "Deskripsi Penanganan Insiden Kecelakaan"
+  };
+  for (var k in need) {
+    if (Object.prototype.hasOwnProperty.call(need, k)) {
+      d[k] = (d[k] || "").trim();
+      if (!d[k]) {
+        return { ok: false, msg: need[k] + " wajib diisi.", field: k };
+      }
+    }
+  }
+  if (!d.dept) return { ok: false, msg: "Departemen Penangan wajib dipilih." };
+  if (!d.stat) return { ok: false, msg: "Status Korban wajib dipilih." };
+  return { ok: true };
+}
+
+function validateB3Data(d) {
+  d.nama = (d.nama || "").trim();
+  d.jenisLimbah = (d.jenisLimbah || "").trim();
+  d.sumberLimbah = (d.sumberLimbah || "").trim();
+  d.bentukLimbah = (d.bentukLimbah || "").trim();
+  d.dept = (d.dept || "").trim();
+
+  if (!d.nama) return { ok: false, msg: "Nama wajib diisi." };
+  if (!d.dept) return { ok: false, msg: "Departemen Penyerah wajib dipilih." };
+  if (!d.jenisLimbah) return { ok: false, msg: "Jenis limbah B3 wajib diisi." };
+  if (!d.sumberLimbah) return { ok: false, msg: "Sumber limbah B3 wajib diisi." };
+  if (!d.bentukLimbah) return { ok: false, msg: "Bentuk limbah B3 wajib dipilih." };
+
+  var kgVal = parseFloat(d.jumlahLimbahKg);
+  if (isNaN(kgVal) || kgVal <= 0) {
+    return { ok: false, msg: "Jumlah limbah B3 diserahkan wajib diisi dalam angka Kg lebih dari 0." };
+  }
+  d.jumlahKg = Math.round(kgVal * 100) / 100;
+  return { ok: true };
+}
+
+function initPtw() {
+  var t = new Date();
+  var iso = tanggalIsoLokal(t);
+  var a = frm.elements.mulai;
+  var b = frm.elements.selesai;
+  a.min = b.min = iso;
+  a.onchange = function() {
+    b.min = a.value || iso;
+    if (b.value && b.value < b.min) b.value = "";
+  };
+  members = [];
+  var inp = $("#mIn");
+  var ul = $("#mList");
+  drawM = function() {
+    ul.innerHTML = members.length
+      ? members.map(function(m, i) {
+          return '<li class="flex items-center gap-2 pl-3 pr-1 py-1 rounded-full text-sm font-semibold" style="background:var(--inp);border:1px solid var(--line)"><span style="color:var(--amb)">' + (i + 1) + '.</span>' + esc(m) + '<button type="button" data-i="' + i + '" class="w-6 h-6 rounded-full cursor-pointer" aria-label="Hapus">&times;</button></li>';
+        }).join("")
+      : '<li class="text-xs" style="color:var(--mut)">Belum ada anggota ditambahkan</li>';
+    $("#mVal").value = members.join("\n");
+  };
+  var add = function() {
+    var v = inp.value.trim();
+    if (!v) return;
+    members.push(v);
+    inp.value = "";
+    drawM();
+    inp.focus();
+  };
+  $("#mAdd").onclick = add;
+  inp.onkeydown = function(e) { if (e.key === "Enter") { e.preventDefault(); add(); } };
+  ul.onclick = function(e) {
+    var i = e.target.dataset.i;
+    if (i !== undefined) { members.splice(+i, 1); drawM(); }
+  };
+  drawM();
+}
+
+function initP3k() {
+  p3kItems = [];
+  var itemInp = $("#p3kItemIn");
+  var qtyInp = $("#p3kQtyIn");
+  var ul = $("#p3kList");
+  drawP3k = function() {
+    if (!ul) return;
+    ul.innerHTML = p3kItems.length
+      ? p3kItems.map(function(it, i) {
+          return '<li class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-sm font-semibold" style="background:var(--inp);border:1px solid var(--line)">' +
+            '<span><span style="color:var(--amb)">' + (i + 1) + '.</span> ' + esc(it.isi) + ' <span style="color:var(--mut)">(Qty: ' + esc(it.qty) + ')</span></span>' +
+            '<button type="button" data-p3k-i="' + i + '" class="w-6 h-6 rounded-full cursor-pointer shrink-0" aria-label="Hapus item P3K">&times;</button>' +
+            '</li>';
+        }).join("")
+      : '<li class="text-xs" style="color:var(--mut)">Belum ada item alat P3K ditambahkan</li>';
+    var hiddenVal = $("#p3kVal");
+    if (hiddenVal) {
+      hiddenVal.value = p3kItems.map(function(it) {
+        return "- " + it.isi + " (Qty: " + it.qty + ")";
+      }).join("\n");
+    }
+  };
+  var addP3k = function() {
+    if (!itemInp || !qtyInp) return;
+    var isi = itemInp.value.trim();
+    var qtyRaw = qtyInp.value.trim();
+    var qtyNum = parseInt(qtyRaw, 10);
+    if (!isi) {
+      itemInp.focus();
+      return;
+    }
+    if (!qtyRaw || isNaN(qtyNum) || qtyNum < 1) {
+      qtyInp.focus();
+      return;
+    }
+    p3kItems.push({ isi: isi, qty: qtyNum });
+    itemInp.value = "";
+    qtyInp.value = "";
+    drawP3k();
+    itemInp.focus();
+  };
+  var addBtn = $("#p3kAdd");
+  if (addBtn) addBtn.onclick = addP3k;
+  if (itemInp) {
+    itemInp.onkeydown = function(e) {
+      if (e.key === "Enter") { e.preventDefault(); addP3k(); }
+    };
+  }
+  if (qtyInp) {
+    qtyInp.onkeydown = function(e) {
+      if (e.key === "Enter") { e.preventDefault(); addP3k(); }
+    };
+  }
+  if (ul) {
+    ul.onclick = function(e) {
+      var i = e.target.dataset.p3kI;
+      if (i !== undefined) { p3kItems.splice(+i, 1); drawP3k(); }
+    };
+  }
+  drawP3k();
+}
+
+function openDialogSafely(dialogEl) {
+  if (!dialogEl) return;
+  if (typeof dialogEl.showModal === "function") {
+    try {
+      dialogEl.showModal();
+      return;
+    } catch (e) {}
+  }
+  dialogEl.setAttribute("open", "");
+}
+
+function closeDialogSafely(dialogEl) {
+  if (!dialogEl) return;
+  if (typeof dialogEl.close === "function") {
+    try {
+      dialogEl.close();
+    } catch (e) {}
+  }
+  dialogEl.removeAttribute("open");
+}
+
+document.querySelectorAll("[data-open]").forEach(function(b) {
+  b.onclick = function() {
+    cur = b.dataset.open;
+    currentIncidentFotoDataUrl = "";
+    var f = FORMS[cur];
+    $("#dT").textContent = f.t;
+    frm.innerHTML = f.h();
+    var up = function() {
+      var n = new Date();
+      ["#aD", "#aJ"].forEach(function(s, i) {
+        var e = frm.querySelector(s);
+        if (e) e.value = i ? jam(n) + " WIB" : hari(n);
+      });
+      var b3DateEl = frm.querySelector("#b3D");
+      var b3JamEl = frm.querySelector("#b3J");
+      if (b3DateEl) b3DateEl.value = hari(n);
+      if (b3JamEl) b3JamEl.value = jam(n) + " WIB";
+    };
+    up();
+    clearInterval(tick);
+    tick = setInterval(up, 15000);
+    openDialogSafely(dlg);
+    if (cur === "ptw") initPtw();
+    if (cur === "inc") {
+      initP3k();
+      var incFotoEl = frm.querySelector('input[name="foto"]');
+      var incFotoWrap = frm.querySelector("#incFotoPreviewWrap");
+      var incFotoImg = frm.querySelector("#incFotoPreviewImg");
+      if (incFotoEl) {
+        incFotoEl.onchange = async function() {
+          var fObj = incFotoEl.files && incFotoEl.files[0] ? incFotoEl.files[0] : null;
+          if (!fObj) {
+            currentIncidentFotoDataUrl = "";
+            if (incFotoWrap) incFotoWrap.classList.add("hidden");
+            if (incFotoImg) incFotoImg.removeAttribute("src");
+            return;
+          }
+          currentIncidentFotoDataUrl = await readCompressedPhotoDataUrl(fObj);
+          if (currentIncidentFotoDataUrl && incFotoWrap && incFotoImg) {
+            incFotoImg.src = currentIncidentFotoDataUrl;
+            incFotoWrap.classList.remove("hidden");
+          }
+        };
+      }
+    }
+  };
+});
+
+$("#dX").onclick = function() { closeDialogSafely(dlg); };
+dlg.addEventListener("close", function() { clearInterval(tick); });
+
+var dlgAdmin = $("#dlgAdmin");
+var adminLoginFrm = $("#adminLoginFrm");
+var adminLoggedIn = false;
+var activeAdminFolder = "grafik";
+var selectedAdminPeriod = "ALL";
+var expandedIncidentKey = null;
+var expandedPermitKey = null;
+var expandedChecklistKey = null;
+var violationClockTimer = null;
+
+var MONTH_NAMES_ID = [
+  "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+  "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+];
+
+function extractYearMonth(dateStr) {
+  if (!dateStr) return "";
+  var s = String(dateStr).trim();
+  if (/^\d{4}-\d{2}/.test(s)) {
+    return s.slice(0, 7);
+  }
+  var dt = new Date(s);
+  if (!isNaN(dt.getTime())) {
+    var y = dt.getFullYear();
+    var m = String(dt.getMonth() + 1).padStart(2, "0");
+    return y + "-" + m;
+  }
+  return "";
+}
+
+function formatPeriodLabel(ym) {
+  if (!ym || ym === "ALL") return "Semua Periode (Akumulasi Keseluruhan)";
+  var parts = ym.split("-");
+  if (parts.length < 2) return ym;
+  var yr = parts[0];
+  var moIdx = parseInt(parts[1], 10) - 1;
+  var moName = MONTH_NAMES_ID[moIdx] || parts[1];
+  return moName + " " + yr + " (Reset Bulanan)";
+}
+
+function getAvailablePeriodOptions() {
+  var set = {};
+  var now = new Date();
+  var curYm = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+  set[curYm] = true;
+
+  ptw.forEach(function(item) {
+    var ym = extractYearMonth(item && (item.t || item.d));
+    if (ym) set[ym] = true;
+  });
+  incidentReports.forEach(function(item) {
+    var ym = extractYearMonth(item && item.d);
+    if (ym) set[ym] = true;
+  });
+  violationReports.forEach(function(item) {
+    var ym = extractYearMonth(item && (item.tanggal || item.d));
+    if (ym) set[ym] = true;
+  });
+  b3WasteReports.forEach(function(item) {
+    var ym = extractYearMonth(item && (item.tanggal || item.d));
+    if (ym) set[ym] = true;
+  });
+
+  var keys = Object.keys(set).sort(function(a, b) {
+    return b.localeCompare(a);
+  });
+  return keys;
+}
+
+function getFilteredAdminPermits() {
+  if (!selectedAdminPeriod || selectedAdminPeriod === "ALL") return ptw.slice();
+  return ptw.filter(function(item) {
+    var ym = extractYearMonth(item && (item.t || item.d));
+    return ym === selectedAdminPeriod;
+  });
+}
+
+function getFilteredAdminIncidents() {
+  if (!selectedAdminPeriod || selectedAdminPeriod === "ALL") return incidentReports.slice();
+  return incidentReports.filter(function(item) {
+    var ym = extractYearMonth(item && item.d);
+    return ym === selectedAdminPeriod;
+  });
+}
+
+function getFilteredViolations(periodKey) {
+  var pKey = periodKey !== undefined ? periodKey : selectedAdminPeriod;
+  if (!pKey || pKey === "ALL") return violationReports.slice();
+  return violationReports.filter(function(item) {
+    var ym = extractYearMonth(item && (item.tanggal || item.d));
+    return ym === pKey;
+  });
+}
+
+function getFilteredB3Waste(periodKey) {
+  var pKey = periodKey !== undefined ? periodKey : selectedAdminPeriod;
+  if (!pKey || pKey === "ALL") return b3WasteReports.slice();
+  return b3WasteReports.filter(function(item) {
+    var ym = extractYearMonth(item && (item.tanggal || item.d));
+    return ym === pKey;
+  });
+}
+
+function buildB3WasteRingStats(list) {
+  var totalsByDept = {};
+  var totalKg = 0;
+  (list || []).forEach(function(item) {
+    var dept = (item && item.dept) ? String(item.dept).trim() : "Lainnya";
+    if (!dept) dept = "Lainnya";
+    var kg = parseFloat(item && item.jumlahKg);
+    if (isNaN(kg) || kg < 0) kg = 0;
+    kg = Math.round(kg * 100) / 100;
+    totalsByDept[dept] = Math.round(((totalsByDept[dept] || 0) + kg) * 100) / 100;
+    totalKg = Math.round((totalKg + kg) * 100) / 100;
+  });
+
+  var palette = ["#d9a560", "#0ea5e9", "#10b981", "#f97316", "#a855f7", "#ef4444", "#eab308", "#ec4899"];
+  var keys = Object.keys(totalsByDept).sort(function(a, b) {
+    return totalsByDept[b] - totalsByDept[a];
+  });
+
+  var rows = keys.map(function(dept, idx) {
+    var kgVal = totalsByDept[dept] || 0;
+    var pct = totalKg > 0 ? Math.round((kgVal / totalKg) * 100) : 0;
+    return {
+      label: dept,
+      count: kgVal,
+      color: palette[idx % palette.length],
+      pct: pct
+    };
+  });
+
+  var acc = 0;
+  var gradStops = rows.map(function(r, i) {
+    var start = acc;
+    var share = totalKg > 0 ? (r.count / totalKg) * 100 : 0;
+    var end = i === rows.length - 1 ? 100 : start + share;
+    acc = end;
+    return r.color + " " + start.toFixed(2) + "% " + end.toFixed(2) + "%";
+  });
+
+  var ringBg = totalKg > 0 ? "conic-gradient(" + gradStops.join(",") + ")" : "conic-gradient(#cbd5e1 0% 100%)";
+  return {
+    total: totalKg,
+    rows: rows,
+    ringBg: ringBg
+  };
+}
+
+function buildDepartmentViolationSummary(list) {
+  var totals = {};
+  var counts = {};
+  VIOLATION_DEPARTMENTS.forEach(function(dept) {
+    totals[dept] = 0;
+    counts[dept] = 0;
+  });
+
+  (list || []).forEach(function(v) {
+    var dept = (v && v.dept) ? String(v.dept).trim() : "Lainnya";
+    if (!dept) dept = "Lainnya";
+    var pts = Number(v && v.poin);
+    if (isNaN(pts) || pts < 0) pts = 0;
+    totals[dept] = (totals[dept] || 0) + pts;
+    counts[dept] = (counts[dept] || 0) + 1;
+  });
+
+  var maxPoints = 0;
+  Object.keys(totals).forEach(function(dept) {
+    if (totals[dept] > maxPoints) maxPoints = totals[dept];
+  });
+
+  var rows = Object.keys(totals).map(function(dept) {
+    var totalPts = totals[dept] || 0;
+    var caseCount = counts[dept] || 0;
+    var isHighest = maxPoints > 0 && totalPts === maxPoints;
+
+    var statusLabel = "Aman";
+    var badgeColor = "#10b981";
+    var rowBg = "transparent";
+
+    if (totalPts >= DEPT_CRITICAL_THRESHOLD) {
+      statusLabel = "Kritis (20+ Poin)";
+      badgeColor = "#ef4444";
+      rowBg = "rgba(239, 68, 68, 0.08)";
+    } else if (totalPts >= DEPT_WARNING_THRESHOLD) {
+      statusLabel = "Warning (10–19 Poin)";
+      badgeColor = "#f97316";
+      rowBg = "rgba(249, 115, 22, 0.08)";
+    } else if (totalPts >= 1) {
+      statusLabel = "Waspada (1–9 Poin)";
+      badgeColor = "#eab308";
+      rowBg = "rgba(234, 179, 8, 0.06)";
+    }
+
+    return {
+      dept: dept,
+      points: totalPts,
+      cases: caseCount,
+      isHighest: isHighest,
+      statusLabel: statusLabel,
+      badgeColor: badgeColor,
+      rowBg: rowBg
+    };
+  });
+
+  rows.sort(function(a, b) {
+    if (b.points !== a.points) return b.points - a.points;
+    return a.dept.localeCompare(b.dept);
+  });
+
+  var totalAllPoints = rows.reduce(function(acc, r) { return acc + r.points; }, 0);
+  var topDept = maxPoints > 0 ? rows[0] : null;
+
+  return {
+    rows: rows,
+    maxPoints: maxPoints,
+    totalAllPoints: totalAllPoints,
+    topDept: topDept
+  };
+}
+
+function renderPublicDeptViolationLog() {
+  var tbody = $("#tblDeptViolation");
+  var sel = $("#publicViolationPeriodSel");
+  var infoEl = $("#deptViolationPeriodInfo");
+  if (!tbody) return;
+
+  var periodOptions = getAvailablePeriodOptions();
+  var now = new Date();
+  var curYm = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+
+  if (sel) {
+    var currentVal = sel.value || selectedAdminPeriod || curYm;
+    if (currentVal !== "ALL" && periodOptions.indexOf(currentVal) === -1) {
+      currentVal = curYm;
+    }
+    sel.innerHTML = '<option value="ALL"' + (currentVal === "ALL" ? " selected" : "") + '>Semua Periode</option>' +
+      periodOptions.map(function(ym) {
+        return '<option value="' + esc(ym) + '"' + (currentVal === ym ? " selected" : "") + '>' + esc(formatPeriodLabel(ym)) + '</option>';
+      }).join("");
+    sel.onchange = function() {
+      renderPublicDeptViolationLog();
+    };
+  }
+
+  var activePeriod = sel ? sel.value : curYm;
+  if (infoEl) {
+    infoEl.textContent = "Periode: " + formatPeriodLabel(activePeriod) + " · Skala input 1–10 poin · Warning: 10–19 poin · Kritis: 20+ poin.";
+  }
+
+  var filteredVio = getFilteredViolations(activePeriod);
+  var summary = buildDepartmentViolationSummary(filteredVio);
+
+  tbody.innerHTML = summary.rows.map(function(r) {
+    var highestTag = r.isHighest
+      ? ' <span class="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase" style="background:#ef444426;color:#ef4444;border:1px solid #ef444466">Poin Tertinggi</span>'
+      : '';
+    return '<tr style="border-top:1px solid var(--line);background:' + r.rowBg + '">' +
+      '<td class="p-4 font-bold">' + esc(r.dept) + highestTag + '</td>' +
+      '<td class="p-4 text-right font-extrabold" style="color:' + r.badgeColor + '">' + r.points + ' Point</td>' +
+      '<td class="p-4"><span class="px-3 py-1 rounded-full text-xs font-extrabold" style="background:' + r.badgeColor + '22;color:' + r.badgeColor + '">' + esc(r.statusLabel) + '</span></td>' +
+      '</tr>';
+  }).join("");
+}
+
+var STATUS_OPTIONS = [
+  "Menunggu konfirmasi",
+  "Analisa dokumen oleh tim hse",
+  "Ceklist pekerjaan",
+  "Disetuji",
+  "Ditolak",
+  "Selesai"
+];
+
+function getChecklistForPermit(item) {
+  var jenis = (item && item.jenis) ? String(item.jenis).trim().toLowerCase() : "";
+  if (jenis === "pekerjaan panas") return HOT_WORK_CHECKLIST_ITEMS;
+  if (jenis === "pekerjaan di ketinggian" || jenis === "pekerjaan diketinggian") return HEIGHT_WORK_CHECKLIST_ITEMS;
+  if (jenis === "pekerjaan di ruang terbatas" || jenis === "pekerjaan diruang terbatas") return CONFINED_SPACE_CHECKLIST_ITEMS;
+  if (jenis === "pekerjaan listrik") return ELECTRICAL_WORK_CHECKLIST_ITEMS;
+  if (jenis === "pekerjaan pengasapan nyamuk (fogging)" || jenis === "pekerjaan foging" || jenis === "pekerjaan fogging") return FOGGING_WORK_CHECKLIST_ITEMS;
+  if (jenis === "pekerjaan di ruang kritis" || jenis === "pekerjaan diruang kritikal" || jenis === "pekerjaan di ruang kritikal") return CRITICAL_ROOM_CHECKLIST_ITEMS;
+  return [];
+}
+function areAllChecklistItemsYes(item) {
+  var list = getChecklistForPermit(item);
+  if (!list.length) return true;
+  var map = (item && item.ceklist && typeof item.ceklist === "object") ? item.ceklist : {};
+  for (var i = 0; i < list.length; i++) {
+    if (map[i] !== "Yes") return false;
+  }
+  return true;
+}
+
+function countYesChecklistItems(item) {
+  var list = getChecklistForPermit(item);
+  var map = (item && item.ceklist && typeof item.ceklist === "object") ? item.ceklist : {};
+  var yesCount = 0;
+  for (var i = 0; i < list.length; i++) {
+    if (map[i] === "Yes") yesCount++;
+  }
+  return { yes: yesCount, total: list.length };
+}
+
+function buildPermitRingStats(list) {
+  var counts = {};
+  STATUS_OPTIONS.forEach(function(st) { counts[st] = 0; });
+  list.forEach(function(item) {
+    var st = item && item.s ? item.s : "Menunggu konfirmasi";
+    counts[st] = (counts[st] || 0) + 1;
+  });
+  var total = list.length;
+  var rows = STATUS_OPTIONS.map(function(st) {
+    return {
+      label: st,
+      count: counts[st] || 0,
+      color: SC[st] || "#888",
+      pct: total > 0 ? Math.round(((counts[st] || 0) / total) * 100) : 0
+    };
+  });
+  var acc = 0;
+  var gradStops = rows.map(function(r, i) {
+    var start = acc;
+    var share = total > 0 ? (r.count / total) * 100 : 0;
+    var end = i === rows.length - 1 ? 100 : start + share;
+    acc = end;
+    return r.color + " " + start.toFixed(2) + "% " + end.toFixed(2) + "%";
+  });
+  var ringBg = total > 0 ? "conic-gradient(" + gradStops.join(",") + ")" : "conic-gradient(#cbd5e1 0% 100%)";
+  return { total: total, rows: rows, ringBg: ringBg };
+}
+
+function buildIncidentRingStats(list) {
+  var counts = {};
+  INCIDENT_STATUS_OPTIONS.forEach(function(st) { counts[st] = 0; });
+  list.forEach(function(item) {
+    var st = item && item.stat ? item.stat : "Luka Ringan";
+    counts[st] = (counts[st] || 0) + 1;
+  });
+  var total = list.length;
+  var rows = INCIDENT_STATUS_OPTIONS.map(function(st) {
+    return {
+      label: st,
+      count: counts[st] || 0,
+      color: INCIDENT_STATUS_COLORS[st] || "#3d8bff",
+      pct: total > 0 ? Math.round(((counts[st] || 0) / total) * 100) : 0
+    };
+  });
+  var acc = 0;
+  var gradStops = rows.map(function(r, i) {
+    var start = acc;
+    var share = total > 0 ? (r.count / total) * 100 : 0;
+    var end = i === rows.length - 1 ? 100 : start + share;
+    acc = end;
+    return r.color + " " + start.toFixed(2) + "% " + end.toFixed(2) + "%";
+  });
+  var ringBg = total > 0 ? "conic-gradient(" + gradStops.join(",") + ")" : "conic-gradient(#cbd5e1 0% 100%)";
+  return { total: total, rows: rows, ringBg: ringBg };
+}
+
+function buildViolationRingStats(list) {
+  var summary = buildDepartmentViolationSummary(list);
+  var totalPts = summary.totalAllPoints;
+  var palette = ["#ef4444", "#f97316", "#eab308", "#a855f7", "#0ea5e9", "#10b981", "#ec4899", "#6366f1"];
+
+  var chartRows = summary.rows.map(function(r, idx) {
+    var hasPoints = totalPts > 0 && r.points > 0;
+    return {
+      label: r.dept + (r.isHighest ? " [Tertinggi]" : (r.points === 0 ? " [0 Poin · Aman]" : "")),
+      count: r.points,
+      cases: r.cases,
+      color: hasPoints ? palette[idx % palette.length] : "#94a3b8",
+      pct: totalPts > 0 ? Math.round((r.points / totalPts) * 100) : 0
+    };
+  });
+
+  var acc = 0;
+  var activeRows = chartRows.filter(function(r) { return r.count > 0; });
+  var gradStops = activeRows.map(function(r, i) {
+    var start = acc;
+    var share = totalPts > 0 ? (r.count / totalPts) * 100 : 0;
+    var end = i === activeRows.length - 1 ? 100 : start + share;
+    acc = end;
+    return r.color + " " + start.toFixed(2) + "% " + end.toFixed(2) + "%";
+  });
+
+  var ringBg = totalPts > 0 ? "conic-gradient(" + gradStops.join(",") + ")" : "conic-gradient(#cbd5e1 0% 100%)";
+  return {
+    total: totalPts,
+    rows: chartRows,
+    ringBg: ringBg,
+    summary: summary
+  };
+}
+
+function renderAdminRingChart(container) {
+  if (!container) return;
+  var filteredPermits = getFilteredAdminPermits();
+  var st = buildPermitRingStats(filteredPermits);
+  var ringBg = st.total > 0 ? st.ringBg : "conic-gradient(var(--line) 0% 100%)";
+
+  container.innerHTML = '<div class="p-4 sm:p-5 rounded-2xl" style="background:var(--card);border:1px solid var(--line)">' +
+    '<div class="flex flex-wrap items-center justify-between gap-2">' +
+    '<div class="serif text-lg font-extrabold" style="color:var(--amb)">Grafik Ring Permohonan Pekerjaan Berisiko Tinggi</div>' +
+    '<span class="text-xs font-bold px-2.5 py-1 rounded-full" style="background:var(--inp);border:1px solid var(--line);color:var(--mut)">' + esc(formatPeriodLabel(selectedAdminPeriod)) + '</span>' +
+    '</div>' +
+    '<div class="mt-4 flex flex-col sm:flex-row items-center gap-6">' +
+    '<div class="donut-ring" style="background:' + ringBg + '" role="img" aria-label="Grafik Ring Permohonan Pekerjaan Berisiko Tinggi">' +
+    '<div class="donut-hole">' +
+    '<span class="serif text-xl font-extrabold leading-none">' + st.total + '</span>' +
+    '<span class="text-[10px] font-bold mt-1" style="color:var(--mut)">Izin</span>' +
+    '</div>' +
+    '</div>' +
+    '<div class="flex-1 w-full grid grid-cols-1 sm:grid-cols-2 gap-2.5">' +
+    st.rows.map(function(r) {
+      return '<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs" style="background:var(--inp);border:1px solid var(--line)">' +
+        '<span class="flex items-center gap-2 font-bold truncate">' +
+        '<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:' + r.color + '"></span>' +
+        '<span class="truncate">' + esc(r.label) + '</span>' +
+        '</span>' +
+        '<span class="font-extrabold shrink-0" style="color:var(--mut)">' + r.count + ' (' + r.pct + '%)</span>' +
+        '</div>';
+    }).join("") +
+    '</div>' +
+    '</div>' +
+    '</div>';
+}
+
+function renderAdminIncidentRingChart(container) {
+  if (!container) return;
+  var filteredInc = getFilteredAdminIncidents();
+  var st = buildIncidentRingStats(filteredInc);
+  var ringBg = st.total > 0 ? st.ringBg : "conic-gradient(var(--line) 0% 100%)";
+
+  container.innerHTML = '<div class="p-4 sm:p-5 rounded-2xl" style="background:var(--card);border:1px solid var(--line)">' +
+    '<div class="flex flex-wrap items-center justify-between gap-2">' +
+    '<div class="serif text-lg font-extrabold" style="color:var(--amb)">Grafik Ring Penanganan Insiden Kecelakaan</div>' +
+    '<span class="text-xs font-bold px-2.5 py-1 rounded-full" style="background:var(--inp);border:1px solid var(--line);color:var(--mut)">' + esc(formatPeriodLabel(selectedAdminPeriod)) + '</span>' +
+    '</div>' +
+    '<div class="mt-4 flex flex-col sm:flex-row items-center gap-6">' +
+    '<div class="donut-ring" style="background:' + ringBg + '" role="img" aria-label="Grafik Ring Penanganan Insiden Kecelakaan">' +
+    '<div class="donut-hole">' +
+    '<span class="serif text-xl font-extrabold leading-none">' + st.total + '</span>' +
+    '<span class="text-[10px] font-bold mt-1" style="color:var(--mut)">Laporan</span>' +
+    '</div>' +
+    '</div>' +
+    '<div class="flex-1 w-full grid grid-cols-1 sm:grid-cols-2 gap-2.5">' +
+    st.rows.map(function(r) {
+      return '<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs" style="background:var(--inp);border:1px solid var(--line)">' +
+        '<span class="flex items-center gap-2 font-bold truncate">' +
+        '<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:' + r.color + '"></span>' +
+        '<span class="truncate">' + esc(r.label) + '</span>' +
+        '</span>' +
+        '<span class="font-extrabold shrink-0" style="color:var(--mut)">' + r.count + ' (' + r.pct + '%)</span>' +
+        '</div>';
+    }).join("") +
+    '</div>' +
+    '</div>' +
+    '</div>';
+}
+
+function renderAdminViolationRingChart(container) {
+  if (!container) return;
+  var filteredVio = getFilteredViolations();
+  var st = buildViolationRingStats(filteredVio);
+  var ringBg = st.total > 0 ? st.ringBg : "conic-gradient(var(--line) 0% 100%)";
+
+  container.innerHTML = '<div class="p-4 sm:p-5 rounded-2xl" style="background:var(--card);border:1px solid var(--line)">' +
+    '<div class="flex flex-wrap items-center justify-between gap-2">' +
+    '<div class="serif text-lg font-extrabold" style="color:var(--amb)">Grafik Ring Akumulasi Poin Pelanggaran Departemen</div>' +
+    '<span class="text-xs font-bold px-2.5 py-1 rounded-full" style="background:var(--inp);border:1px solid var(--line);color:var(--mut)">' + esc(formatPeriodLabel(selectedAdminPeriod)) + '</span>' +
+    '</div>' +
+    '<div class="mt-4 flex flex-col sm:flex-row items-center gap-6">' +
+    '<div class="donut-ring" style="background:' + ringBg + '" role="img" aria-label="Grafik Ring Akumulasi Poin Pelanggaran Departemen">' +
+    '<div class="donut-hole">' +
+    '<span class="serif text-xl font-extrabold leading-none">' + st.total + '</span>' +
+    '<span class="text-[10px] font-bold mt-1" style="color:var(--mut)">Poin</span>' +
+    '</div>' +
+    '</div>' +
+    '<div class="flex-1 w-full grid grid-cols-1 sm:grid-cols-2 gap-2.5">' +
+    (st.rows.length
+      ? st.rows.map(function(r) {
+          return '<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs" style="background:var(--inp);border:1px solid var(--line)">' +
+            '<span class="flex items-center gap-2 font-bold truncate">' +
+            '<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:' + r.color + '"></span>' +
+            '<span class="truncate">' + esc(r.label) + '</span>' +
+            '</span>' +
+            '<span class="font-extrabold shrink-0" style="color:var(--mut)">' + r.count + ' poin (' + r.pct + '%)</span>' +
+            '</div>';
+        }).join("")
+      : '<div class="text-xs col-span-2" style="color:var(--mut)">Belum ada poin pelanggaran pada periode ini.</div>') +
+    '</div>' +
+    '</div>' +
+    '</div>';
+}
+
+function renderAdminB3WasteRingChart(container) {
+  if (!container) return;
+  var filteredB3 = getFilteredB3Waste();
+  var st = buildB3WasteRingStats(filteredB3);
+  var ringBg = st.total > 0 ? st.ringBg : "conic-gradient(var(--line) 0% 100%)";
+
+  container.innerHTML = '<div class="p-4 sm:p-5 rounded-2xl" style="background:var(--card);border:1px solid var(--line)">' +
+    '<div class="flex flex-wrap items-center justify-between gap-2">' +
+    '<div class="serif text-lg font-extrabold" style="color:var(--amb)">Grafik Ring Penyerahan Sampah Limbah B3 (Kg)</div>' +
+    '<span class="text-xs font-bold px-2.5 py-1 rounded-full" style="background:var(--inp);border:1px solid var(--line);color:var(--mut)">' + esc(formatPeriodLabel(selectedAdminPeriod)) + '</span>' +
+    '</div>' +
+    '<div class="mt-4 flex flex-col sm:flex-row items-center gap-6">' +
+    '<div class="donut-ring" style="background:' + ringBg + '" role="img" aria-label="Grafik Ring Penyerahan Sampah Limbah B3 dalam Kg">' +
+    '<div class="donut-hole">' +
+    '<span class="serif text-base font-extrabold leading-none">' + st.total + '</span>' +
+    '<span class="text-[10px] font-bold mt-1" style="color:var(--mut)">Kg</span>' +
+    '</div>' +
+    '</div>' +
+    '<div class="flex-1 w-full grid grid-cols-1 sm:grid-cols-2 gap-2.5">' +
+    (st.rows.length
+      ? st.rows.map(function(r) {
+          return '<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs" style="background:var(--inp);border:1px solid var(--line)">' +
+            '<span class="flex items-center gap-2 font-bold truncate">' +
+            '<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:' + r.color + '"></span>' +
+            '<span class="truncate">' + esc(r.label) + '</span>' +
+            '</span>' +
+            '<span class="font-extrabold shrink-0" style="color:var(--mut)">' + r.count + ' Kg (' + r.pct + '%)</span>' +
+            '</div>';
+        }).join("")
+      : '<div class="text-xs col-span-2" style="color:var(--mut)">Belum ada penyerahan limbah B3 pada periode ini.</div>') +
+    '</div>' +
+    '</div>' +
+    '</div>';
+}
+
+function renderAdminB3WasteLogBox(container) {
+  if (!container) return;
+  var filteredB3 = getFilteredB3Waste();
+  var stats = buildB3WasteRingStats(filteredB3);
+
+  container.innerHTML = '<div class="space-y-4">' +
+    '<div class="p-4 sm:p-5 rounded-2xl space-y-3" style="background:var(--card);border:1px solid var(--line)">' +
+    '<div class="flex flex-wrap items-center justify-between gap-2">' +
+    '<div class="serif text-lg font-extrabold" style="color:var(--amb)">Log Penyerahan Sampah Limbah B3</div>' +
+    '<div class="flex flex-wrap items-center gap-2">' +
+    '<span class="px-3 py-1 rounded-full text-xs font-extrabold" style="background:var(--inp);border:1px solid var(--line)">Total: ' + stats.total + ' Kg &middot; ' + filteredB3.length + ' Catatan</span>' +
+    '<button type="button" id="btnPrintB3WasteReport" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer flex items-center gap-1.5 shadow-sm" style="background:var(--amb);color:var(--onamb)">&#128424;&#65039; Cetak / Simpan PDF Limbah B3</button>' +
+    '</div>' +
+    '</div>' +
+    (filteredB3.length
+      ? '<div class="wrap"><table class="w-full text-xs min-w-[640px]">' +
+        '<thead style="color:var(--mut)"><tr class="text-left uppercase tracking-wider"><th class="py-2 pr-2">Tanggal &amp; Jam</th><th class="py-2 px-2">Nama &amp; Departemen</th><th class="py-2 px-2">Jenis Limbah B3</th><th class="py-2 px-2">Sumber &amp; Bentuk</th><th class="py-2 pl-2 text-right">Jumlah (Kg)</th></tr></thead>' +
+        '<tbody>' +
+        filteredB3.map(function(item) {
+          var tglDisp = item.tanggal ? fd(item.tanggal) : formatLogTimestamp(item.d);
+          var jamDisp = item.jam || (jam(new Date(item.d || Date.now())) + " WIB");
+          return '<tr style="border-top:1px solid var(--line)">' +
+            '<td class="py-2.5 pr-2"><div class="font-bold">' + esc(tglDisp) + '</div><div style="color:var(--mut)">' + esc(jamDisp) + '</div></td>' +
+            '<td class="py-2.5 px-2"><div class="font-bold">' + esc(item.nama || "-") + '</div><div style="color:var(--mut)">' + esc(item.dept || "-") + '</div></td>' +
+            '<td class="py-2.5 px-2 font-semibold">' + esc(item.jenisLimbah || "-") + '</td>' +
+            '<td class="py-2.5 px-2"><div>Sumber: ' + esc(item.sumberLimbah || "-") + '</div><div style="color:var(--mut)">Bentuk: ' + esc(item.bentukLimbah || "-") + '</div></td>' +
+            '<td class="py-2.5 pl-2 text-right font-extrabold" style="color:var(--amb)">' + esc(item.jumlahKg) + ' Kg</td>' +
+            '</tr>';
+        }).join("") +
+        '</tbody></table></div>'
+      : '<div class="text-xs" style="color:var(--mut)">Belum ada catatan penyerahan sampah limbah B3 pada periode ini.</div>') +
+    '</div>' +
+    '</div>';
+
+  var printB3Btn = $("#btnPrintB3WasteReport");
+  if (printB3Btn) {
+    printB3Btn.onclick = function() {
+      triggerB3WasteMonthlyPrint();
+    };
+  }
+}
+
+function renderAdminGrafikFolder(container) {
+  if (!container) return;
+  container.innerHTML = '<div class="space-y-4">' +
+    '<div id="adminPermitRingWrap"></div>' +
+    '<div id="adminIncidentRingWrap"></div>' +
+    '<div id="adminViolationRingWrap"></div>' +
+    '</div>';
+  renderAdminRingChart($("#adminPermitRingWrap"));
+  renderAdminIncidentRingChart($("#adminIncidentRingWrap"));
+  renderAdminViolationRingChart($("#adminViolationRingWrap"));
+}
+
+function readCompressedPhotoDataUrl(file) {
+  return new Promise(function(resolve) {
+    if (!file || typeof FileReader === "undefined") {
+      resolve("");
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function(ev) {
+      var rawSrc = ev && ev.target ? ev.target.result : "";
+      if (!rawSrc || typeof Image === "undefined") {
+        resolve(typeof rawSrc === "string" ? rawSrc : "");
+        return;
+      }
+      var img = new Image();
+      img.onload = function() {
+        try {
+          var maxSide = 720;
+          var w = img.width || maxSide;
+          var h = img.height || maxSide;
+          if (w > maxSide || h > maxSide) {
+            if (w >= h) {
+              h = Math.round((h * maxSide) / w);
+              w = maxSide;
+            } else {
+              w = Math.round((w * maxSide) / h);
+              h = maxSide;
+            }
+          }
+          var canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          var ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL("image/jpeg", 0.72));
+        } catch (err) {
+          resolve(typeof rawSrc === "string" ? rawSrc : "");
+        }
+      };
+      img.onerror = function() {
+        resolve(typeof rawSrc === "string" ? rawSrc : "");
+      };
+      img.src = rawSrc;
+    };
+    reader.onerror = function() {
+      resolve("");
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function getViolationPhotoSrc(v) {
+  if (!v) return "";
+  if (v.fotoDataUrl) return v.fotoDataUrl;
+  if (v.fotoUrl) return v.fotoUrl;
+  return "";
+}
+
+function renderAdminViolationFolder(container) {
+  if (!container) return;
+  clearInterval(violationClockTimer);
+
+  var filteredVio = getFilteredViolations();
+  var summary = buildDepartmentViolationSummary(filteredVio);
+  var topDept = summary.topDept;
+
+  var warningBannerHtml = '';
+  if (topDept && topDept.points >= DEPT_WARNING_THRESHOLD) {
+    var isCrit = topDept.points >= DEPT_CRITICAL_THRESHOLD;
+    var bCol = isCrit ? "#ef4444" : "#f97316";
+    warningBannerHtml = '<div class="p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3" style="background:' + bCol + '1a;border:1px solid ' + bCol + '">' +
+      '<div>' +
+      '<div class="text-xs font-extrabold uppercase tracking-wider" style="color:' + bCol + '">' + (isCrit ? "PERINGATAN KRITIS — AMBANG BATAS 20+ POIN TERLAMPAUI" : "PERINGATAN (WARNING) — AMBANG BATAS 10+ POIN TERCAPAI") + '</div>' +
+      '<div class="text-sm font-bold mt-0.5">Departemen <strong>' + esc(topDept.dept) + '</strong> mencatat akumulasi tertinggi sebesar <span style="color:' + bCol + '">' + topDept.points + ' Point</span> pada periode ' + esc(formatPeriodLabel(selectedAdminPeriod)) + '.</div>' +
+      '</div>' +
+      '<span class="px-3 py-1.5 rounded-full text-xs font-extrabold" style="background:' + bCol + ';color:#fff">Poin Tertinggi: ' + topDept.points + '</span>' +
+      '</div>';
+  }
+
+  container.innerHTML = '<div class="space-y-5">' +
+    warningBannerHtml +
+    '<div class="grid lg:grid-cols-12 gap-5">' +
+    '<div class="lg:col-span-5 p-4 sm:p-5 rounded-2xl" style="background:var(--card);border:1px solid var(--line)">' +
+    '<div class="serif text-lg font-extrabold" style="color:var(--amb)">Formulir Pelanggaran Keselamatan</div>' +
+    '<p class="text-xs mt-1" style="color:var(--mut)">Skala Point Hukuman: <strong>1–10 poin</strong> per pelanggaran (1–2 Ringan, 3–5 Sedang, 6–10 Berat).</p>' +
+    '<form id="violationFrm" class="mt-2">' +
+    '<div class="grid sm:grid-cols-2 gap-x-3">' +
+    '<div><label class="lbl">1. Waktu (Otomatis)</label><input id="vioAutoTime" class="inp" readonly></div>' +
+    '<div><label class="lbl">2. Tanggal (Otomatis)</label><input id="vioAutoDate" class="inp" readonly></div>' +
+    '</div>' +
+    '<label class="lbl">3. Nama Pelanggar</label>' +
+    '<input id="vioPelanggarInp" name="pelanggar" type="text" class="inp" placeholder="Masukkan nama pelanggar" required>' +
+    '<label class="lbl">4. Departemen Pelanggar</label>' +
+    '<select id="vioDeptSel" name="dept" class="inp" required>' +
+    '<option value="" disabled selected>Pilih departemen...</option>' +
+    VIOLATION_DEPARTMENTS.map(function(d) { return '<option value="' + esc(d) + '">' + esc(d) + '</option>'; }).join("") +
+    '</select>' +
+    '<label class="lbl">5. Lokasi Pelanggaran</label>' +
+    '<input id="vioLokasiInp" name="lokasi" type="text" class="inp" placeholder="Contoh: Ruang Panel Utama / Koridor Lantai 12" required>' +
+    '<label class="lbl">6. Jenis Pelanggaran</label>' +
+    '<textarea id="vioJenisInp" name="jenis" rows="2" class="inp" placeholder="Contoh: Tidak memakai APD / mengabaikan prosedur keselamatan" required></textarea>' +
+    '<label class="lbl">7. Point Hukuman (1–10 Poin)</label>' +
+    '<input id="vioPoinInp" name="poin" type="number" min="' + VIOLATION_POINT_MIN + '" max="' + VIOLATION_POINT_MAX + '" step="1" class="inp" placeholder="Isi poin 1 sampai 10" required>' +
+    '<div class="flex flex-wrap gap-2 mt-2">' +
+    '<button type="button" data-vio-preset="2" class="px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer" style="background:var(--inp);border:1px solid var(--line);color:var(--amb)">+2 Poin (Ringan)</button>' +
+    '<button type="button" data-vio-preset="4" class="px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer" style="background:var(--inp);border:1px solid var(--line);color:var(--amb)">+4 Poin (Sedang)</button>' +
+    '<button type="button" data-vio-preset="7" class="px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer" style="background:var(--inp);border:1px solid var(--line);color:var(--red)">+7 Poin (Berat)</button>' +
+    '</div>' +
+    '<label class="lbl">8. Foto Pelanggaran (opsional)</label>' +
+    '<input id="vioFotoInp" name="foto" type="file" accept="image/*" capture="environment" class="inp">' +
+    '<div id="vioFotoPreviewWrap" class="hidden mt-2 p-2 rounded-xl" style="background:var(--inp);border:1px solid var(--line)">' +
+    '<div class="text-[11px] font-bold mb-1.5" style="color:var(--mut)">Pratinjau Foto (ikut tampil di laporan bulanan):</div>' +
+    '<img id="vioFotoPreviewImg" alt="Pratinjau Foto Pelanggaran" class="max-h-40 rounded-lg object-contain">' +
+    '</div>' +
+    '<p id="vioErr" class="text-xs font-bold mt-2" style="color:var(--red)"></p>' +
+    '<button id="vioSubmitBtn" type="submit" class="w-full mt-4 py-3.5 rounded-2xl font-extrabold cursor-pointer" style="background:var(--amb);color:var(--onamb)">Simpan Pelanggaran Keselamatan</button>' +
+    '</form>' +
+    '</div>' +
+
+    '<div class="lg:col-span-7 space-y-4">' +
+    '<div class="p-4 sm:p-5 rounded-2xl" style="background:var(--card);border:1px solid var(--line)">' +
+    '<div class="flex flex-wrap items-center justify-between gap-2 mb-3">' +
+    '<div class="serif text-lg font-extrabold" style="color:var(--amb)">Akumulasi Poin Departemen</div>' +
+    '<span class="px-3 py-1 rounded-full text-xs font-extrabold" style="background:var(--inp);border:1px solid var(--line)">Total: ' + summary.totalAllPoints + ' Poin</span>' +
+    '</div>' +
+    '<div class="grid sm:grid-cols-2 gap-2">' +
+    summary.rows.map(function(r) {
+      return '<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs" style="background:var(--inp);border:1px solid ' + (r.isHighest ? r.badgeColor : 'var(--line)') + '">' +
+        '<div class="min-w-0">' +
+        '<div class="font-bold truncate">' + esc(r.dept) + (r.isHighest ? ' <span style="color:#ef4444">&#9733; Tertinggi</span>' : '') + '</div>' +
+        '<div class="text-[11px]" style="color:var(--mut)">' + r.cases + ' pelanggaran &middot; ' + esc(r.statusLabel) + '</div>' +
+        '</div>' +
+        '<span class="px-2.5 py-1 rounded-full font-extrabold shrink-0" style="background:' + r.badgeColor + '22;color:' + r.badgeColor + '">' + r.points + ' pt</span>' +
+        '</div>';
+    }).join("") +
+    '</div>' +
+    '</div>' +
+
+    '<div class="p-4 sm:p-5 rounded-2xl" style="background:var(--card);border:1px solid var(--line)">' +
+    '<div class="flex flex-wrap items-center justify-between gap-2 mb-3">' +
+    '<div class="serif text-lg font-extrabold" style="color:var(--amb)">Log Pelanggaran Keselamatan</div>' +
+    '<span class="px-3 py-1 rounded-full text-xs font-extrabold" style="background:var(--inp);border:1px solid var(--line)">' + filteredVio.length + ' Catatan</span>' +
+    '</div>' +
+    (filteredVio.length
+      ? '<div class="wrap"><table class="w-full text-xs min-w-[540px]">' +
+        '<thead style="color:var(--mut)"><tr class="text-left uppercase tracking-wider"><th class="py-2 pr-2">Waktu &amp; Tanggal</th><th class="py-2 px-2">Pelanggar &amp; Dept</th><th class="py-2 px-2">Jenis Pelanggaran</th><th class="py-2 pl-2 text-right">Point</th></tr></thead>' +
+        '<tbody>' +
+        filteredVio.map(function(v) {
+          var tglDisp = v.tanggal ? fd(v.tanggal) : formatLogTimestamp(v.d);
+          var wktDisp = v.waktu || (jam(new Date(v.d || Date.now())) + " WIB");
+          return '<tr style="border-top:1px solid var(--line)">' +
+            '<td class="py-2.5 pr-2"><div class="font-bold">' + esc(wktDisp) + '</div><div style="color:var(--mut)">' + esc(tglDisp) + '</div></td>' +
+            '<td class="py-2.5 px-2"><div class="font-bold">' + esc(v.pelanggar || "-") + '</div><div style="color:var(--mut)">' + esc(v.dept || "-") + '</div><div style="color:var(--mut)">Lokasi: ' + esc(v.lokasi || "-") + '</div></td>' +
+            '<td class="py-2.5 px-2"><div>' + esc(v.jenis || "-") + '</div>' +
+            (getViolationPhotoSrc(v)
+              ? '<div class="mt-1.5"><img src="' + esc(getViolationPhotoSrc(v)) + '" alt="Foto ' + esc(v.pelanggar || "Pelanggaran") + '" class="h-16 w-24 rounded-lg object-cover" style="border:1px solid var(--line)">' + (v.fotoName ? '<div class="text-[11px] mt-0.5" style="color:var(--amb)">' + esc(v.fotoName) + '</div>' : '') + '</div>'
+              : (v.fotoName ? '<div class="mt-1" style="color:var(--amb)">Foto: ' + esc(v.fotoName) + '</div>' : '')) +
+            '</td>' +
+            '<td class="py-2.5 pl-2 text-right font-extrabold" style="color:var(--red)">+' + esc(v.poin) + ' Poin</td>' +
+            '</tr>';
+        }).join("") +
+        '</tbody></table></div>'
+      : '<div class="text-xs" style="color:var(--mut)">Belum ada catatan pelanggaran keselamatan pada periode ini.</div>') +
+    '</div>' +
+    '</div>' +
+    '</div>' +
+    '<div id="adminViolationGrafikBox"></div>' +
+    '</div>';
+
+  renderAdminViolationRingChart($("#adminViolationGrafikBox"));
+
+  var updateVioClock = function() {
+    var now = new Date();
+    var tEl = $("#vioAutoTime");
+    var dEl = $("#vioAutoDate");
+    if (tEl) tEl.value = jam(now) + " WIB";
+    if (dEl) dEl.value = hari(now);
+  };
+  updateVioClock();
+  violationClockTimer = setInterval(updateVioClock, 15000);
+
+  var currentFotoDataUrl = "";
+  var fotoInputEl = $("#vioFotoInp");
+  var fotoWrapEl = $("#vioFotoPreviewWrap");
+  var fotoImgEl = $("#vioFotoPreviewImg");
+  if (fotoInputEl) {
+    fotoInputEl.onchange = async function() {
+      var f = fotoInputEl.files && fotoInputEl.files[0] ? fotoInputEl.files[0] : null;
+      if (!f) {
+        currentFotoDataUrl = "";
+        if (fotoWrapEl) fotoWrapEl.classList.add("hidden");
+        if (fotoImgEl) fotoImgEl.removeAttribute("src");
+        return;
+      }
+      currentFotoDataUrl = await readCompressedPhotoDataUrl(f);
+      if (currentFotoDataUrl && fotoWrapEl && fotoImgEl) {
+        fotoImgEl.src = currentFotoDataUrl;
+        fotoWrapEl.classList.remove("hidden");
+      }
+    };
+  }
+
+  container.querySelectorAll("[data-vio-preset]").forEach(function(pBtn) {
+    pBtn.onclick = function() {
+      var pInp = $("#vioPoinInp");
+      if (pInp) {
+        pInp.value = pBtn.dataset.vioPreset;
+        pInp.focus();
+      }
+    };
+  });
+
+  var vFrm = $("#violationFrm");
+  if (vFrm) {
+    vFrm.onsubmit = async function(e) {
+      e.preventDefault();
+      var errEl = $("#vioErr");
+      var subBtn = $("#vioSubmitBtn");
+      if (errEl) errEl.textContent = "";
+
+      var pelanggar = ($("#vioPelanggarInp") && $("#vioPelanggarInp").value || "").trim();
+      var dept = ($("#vioDeptSel") && $("#vioDeptSel").value || "").trim();
+      var lokasi = ($("#vioLokasiInp") && $("#vioLokasiInp").value || "").trim();
+      var jenis = ($("#vioJenisInp") && $("#vioJenisInp").value || "").trim();
+      var poinRaw = ($("#vioPoinInp") && $("#vioPoinInp").value || "").trim();
+      var poin = parseInt(poinRaw, 10);
+      var fotoEl = $("#vioFotoInp");
+      var fileObj = (fotoEl && fotoEl.files && fotoEl.files[0]) ? fotoEl.files[0] : null;
+      var fotoName = fileObj ? (fileObj.name || "") : "";
+      if (fileObj && !currentFotoDataUrl) {
+        currentFotoDataUrl = await readCompressedPhotoDataUrl(fileObj);
+      }
+      if (!dept) {
+        if (errEl) errEl.textContent = "Departemen Pelanggar wajib dipilih.";
+        return;
+      }
+      if (!lokasi) {
+        if (errEl) errEl.textContent = "Lokasi Pelanggaran wajib diisi.";
+        return;
+      }
+      if (!jenis) {
+        if (errEl) errEl.textContent = "Jenis Pelanggaran wajib diisi.";
+        return;
+      }
+      if (isNaN(poin) || poin < VIOLATION_POINT_MIN || poin > VIOLATION_POINT_MAX) {
+        if (errEl) errEl.textContent = "Point Hukuman harus berupa angka bulat antara " + VIOLATION_POINT_MIN + " sampai " + VIOLATION_POINT_MAX + ".";
+        return;
+      }
+
+      var nowSubmit = new Date();
+      var waktuStr = jam(nowSubmit) + " WIB";
+      var tanggalIso = tanggalIsoLokal(nowSubmit);
+
+      if (subBtn) {
+        subBtn.disabled = true;
+        subBtn.textContent = "Menyimpan...";
+      }
+
+      try {
+        var savedItem = null;
+        if (isGasEnv()) {
+          var res = await callGasServer("saveViolation", {
+            waktu: waktuStr,
+            tanggal: tanggalIso,
+            pelanggar: pelanggar,
+            dept: dept,
+            lokasi: lokasi,
+            jenis: jenis,
+            poin: poin,
+            fotoName: fotoName,
+            fotoDataUrl: currentFotoDataUrl
+          });
+          if (res && res.item) savedItem = res.item;
+        }
+
+        var newVio = Object.assign({
+          id: "VIO-LOC-" + Date.now(),
+          d: nowSubmit.toISOString(),
+          waktu: waktuStr,
+          tanggal: tanggalIso,
+          pelanggar: pelanggar,
+          dept: dept,
+          lokasi: lokasi,
+          jenis: jenis,
+          poin: poin,
+          fotoName: fotoName,
+          fotoDataUrl: currentFotoDataUrl,
+          fotoUrl: ""
+        }, savedItem || {}, {
+          fotoDataUrl: (savedItem && savedItem.fotoDataUrl) ? savedItem.fotoDataUrl : currentFotoDataUrl
+        });
+
+        violationReports = [newVio].concat(violationReports);
+        sv("shr_vio_v1", violationReports);
+        renderPublicDeptViolationLog();
+        renderAdminPermitResponseTable();
+        toast("Pelanggaran keselamatan tersimpan (+ " + poin + " poin untuk " + dept + ").");
+      } catch (err) {
+        if (errEl) errEl.textContent = "Gagal menyimpan pelanggaran: " + (err && err.message ? err.message : err);
+        toast("Gagal menyimpan pelanggaran ke Sheet.", true);
+      } finally {
+        if (subBtn) {
+          subBtn.disabled = false;
+          subBtn.textContent = "Simpan Pelanggaran Keselamatan";
+        }
+      }
+    };
+  }
+}
+
+function renderAdminPermitResponseBox(container) {
+  if (!container) return;
+  var filteredPermits = getFilteredAdminPermits();
+  if (!filteredPermits.length) {
+    container.innerHTML = '<div class="p-5 rounded-2xl text-sm" style="background:var(--card);border:1px solid var(--line);color:var(--mut)">Tidak ada permohonan izin pekerjaan berisiko tinggi pada periode <strong>' + esc(formatPeriodLabel(selectedAdminPeriod)) + '</strong>.</div>';
+    return;
+  }
+  container.innerHTML = '<div class="p-4 sm:p-5 rounded-2xl space-y-3" style="background:var(--card);border:1px solid var(--line)">' +
+    '<div class="flex flex-wrap items-center justify-between gap-2">' +
+    '<div class="serif text-lg font-extrabold" style="color:var(--amb)">Respon Permohonan Izin Pekerjaan Berisiko Tinggi</div>' +
+    '<span class="px-3 py-1 rounded-full text-xs font-extrabold" style="background:var(--inp);border:1px solid var(--line)">' + filteredPermits.length + ' Permohonan</span>' +
+    '</div>' +
+    '<div class="space-y-2.5">' +
+    filteredPermits.map(function(p) {
+      var idx = ptw.indexOf(p);
+      var col = SC[p.s] || "#888";
+      var key = p.id || ("ptw-resp-" + idx);
+      var checklistItems = getChecklistForPermit(p);
+      var hasChecklist = checklistItems.length > 0;
+      var chkStat = countYesChecklistItems(p);
+      var isChkOpen = expandedChecklistKey === key;
+      var sched = getPermitScheduleLines(p);
+
+      return '<div class="rounded-2xl p-3.5 space-y-3" style="background:var(--inp);border:1px solid var(--line)">' +
+        '<div class="flex flex-wrap items-center justify-between gap-3">' +
+        '<div class="min-w-0">' +
+        '<div class="font-bold text-sm truncate">' + esc(p.n || "Pemohon") + ' <span class="font-normal text-xs" style="color:var(--mut)">&middot; ' + esc(p.j || "-") + '</span></div>' +
+        '<div class="text-xs mt-0.5 leading-snug" style="color:var(--mut)"><div>' + esc(sched.dateLine) + '</div>' + (sched.jamLine ? '<div>' + esc(sched.jamLine) + '</div>' : '') + (hasChecklist ? '<div>Ceklist Yes: ' + chkStat.yes + '/' + chkStat.total + '</div>' : '') + '</div>' +
+        '</div>' +
+        '<div class="flex flex-wrap items-center gap-2">' +
+        '<span class="px-3 py-1 rounded-full text-xs font-extrabold" style="background:' + col + '22;color:' + col + '">' + esc(p.s || "Menunggu konfirmasi") + '</span>' +
+        '<select data-ptw-idx="' + idx + '" class="inp admin-status-sel" style="width:auto;padding:.45rem .65rem;font-size:.82rem">' +
+        STATUS_OPTIONS.map(function(opt) {
+          return '<option value="' + esc(opt) + '" ' + (p.s === opt ? "selected" : "") + '>' + esc(opt) + '</option>';
+        }).join("") +
+        '</select>' +
+        (hasChecklist
+          ? '<button type="button" data-chk-toggle="' + esc(key) + '" class="px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer" style="border:1px solid var(--line);background:var(--card);color:var(--amb)">' + (isChkOpen ? "Tutup Ceklist &#9650;" : "Ceklist (" + chkStat.yes + "/" + chkStat.total + ") &#9660;") + '</button>'
+          : '') +
+        '</div>' +
+        '</div>' +
+        (hasChecklist && isChkOpen
+          ? '<div class="p-3.5 rounded-xl space-y-2.5 text-xs" style="background:var(--card);border:1px solid var(--line)">' +
+            '<div class="font-extrabold" style="color:var(--amb)">Ceklist Verifikasi &mdash; ' + esc(p.jenis || "Pekerjaan Panas") + '</div>' +
+            checklistItems.map(function(qText, qIdx) {
+              var curVal = (p.ceklist && p.ceklist[qIdx]) ? p.ceklist[qIdx] : "";
+              return '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-2" style="border-top:' + (qIdx ? '1px solid var(--line)' : 'none') + '">' +
+                '<span class="font-semibold leading-snug">' + (qIdx + 1) + '. ' + esc(qText) + '</span>' +
+                '<div class="flex items-center gap-1.5 shrink-0">' +
+                '<button type="button" data-chk-ptw="' + idx + '" data-chk-q="' + qIdx + '" data-chk-val="Yes" class="px-3 py-1 rounded-lg text-xs font-extrabold cursor-pointer" style="border:1px solid ' + (curVal === "Yes" ? "#10b981" : "var(--line)") + ';background:' + (curVal === "Yes" ? "#10b98128" : "var(--inp)") + ';color:' + (curVal === "Yes" ? "#10b981" : "var(--ink)") + '">Yes</button>' +
+                '<button type="button" data-chk-ptw="' + idx + '" data-chk-q="' + qIdx + '" data-chk-val="No" class="px-3 py-1 rounded-lg text-xs font-extrabold cursor-pointer" style="border:1px solid ' + (curVal === "No" ? "var(--red)" : "var(--line)") + ';background:' + (curVal === "No" ? "#ff4b3a24" : "var(--inp)") + ';color:' + (curVal === "No" ? "var(--red)" : "var(--ink)") + '">No</button>' +
+                '</div>' +
+                '</div>';
+            }).join("") +
+            '</div>'
+          : '') +
+        '</div>';
+    }).join("") +
+    '</div>' +
+    '</div>';
+
+  container.querySelectorAll("[data-chk-toggle]").forEach(function(tBtn) {
+    tBtn.onclick = function() {
+      var k = tBtn.dataset.chkToggle;
+      expandedChecklistKey = expandedChecklistKey === k ? null : k;
+      renderAdminPermitResponseBox(container);
+    };
+  });
+
+  container.querySelectorAll("[data-chk-ptw]").forEach(function(cBtn) {
+    cBtn.onclick = async function() {
+      var pIdx = Number(cBtn.dataset.chkPtw);
+      var qIdx = Number(cBtn.dataset.chkQ);
+      var val = cBtn.dataset.chkVal;
+      if (!Number.isInteger(pIdx) || !ptw[pIdx]) return;
+      var item = ptw[pIdx];
+      var prevMap = Object.assign({}, item.ceklist || {});
+      if (!item.ceklist || typeof item.ceklist !== "object") item.ceklist = {};
+      item.ceklist[qIdx] = val;
+      sv("shr_ptw_v1", ptw);
+      renderAdminPermitResponseBox(container);
+
+      if (isGasEnv() && item.id && String(item.id).indexOf("DEMO-") !== 0) {
+        try {
+          await callGasServer("updatePermitStatus", {
+            id: item.id,
+            status: item.s,
+            ceklist: item.ceklist
+          });
+        } catch (err) {
+          item.ceklist = prevMap;
+          sv("shr_ptw_v1", ptw);
+          renderAdminPermitResponseBox(container);
+          toast("Gagal menyimpan ceklist ke Sheet: " + (err && err.message ? err.message : err), true);
+        }
+      }
+    };
+  });
+
+  container.querySelectorAll(".admin-status-sel").forEach(function(sel) {
+    sel.onchange = async function() {
+      var idx = Number(sel.dataset.ptwIdx);
+      if (!Number.isInteger(idx) || !ptw[idx]) return;
+      var item = ptw[idx];
+      var oldStatus = item.s;
+      var newStatus = sel.value;
+
+      if (newStatus === "Disetuji" && !areAllChecklistItemsYes(item)) {
+        sel.value = oldStatus;
+        var pKey = item.id || ("ptw-resp-" + idx);
+        expandedChecklistKey = pKey;
+        renderAdminPermitResponseBox(container);
+        toast("Lengkapi semua ceklist dengan 'Yes' sebelum mengubah status ke Disetuji.", true);
+        return;
+      }
+
+      sel.disabled = true;
+      item.s = newStatus;
+      sv("shr_ptw_v1", ptw);
+      render();
+      renderAdminPermitResponseTable();
+
+      if (isGasEnv() && item.id && String(item.id).indexOf("DEMO-") !== 0) {
+        try {
+          await callGasServer("updatePermitStatus", {
+            id: item.id,
+            status: newStatus,
+            ceklist: item.ceklist || {}
+          });
+          toast("Status permohonan diperbarui di Google Sheet.");
+        } catch (err) {
+          item.s = oldStatus;
+          sv("shr_ptw_v1", ptw);
+          render();
+          renderAdminPermitResponseTable();
+          toast("Gagal memperbarui status ke Sheet: " + (err && err.message ? err.message : err), true);
+        }
+      } else {
+        toast("Status permohonan diperbarui.");
+      }
+    };
+  });
+}
+
+function formatLogTimestamp(isoStr) {
+  var dt = isoStr ? new Date(isoStr) : new Date();
+  if (isNaN(dt.getTime())) return String(isoStr || "-");
+  return hari(dt) + ", " + jam(dt) + " WIB";
+}
+
+function renderAdminIncidentLogBox(container) {
+  if (!container) return;
+  var filteredInc = getFilteredAdminIncidents();
+  if (!filteredInc.length) {
+    container.innerHTML = '<div class="p-5 rounded-2xl text-sm" style="background:var(--card);border:1px solid var(--line);color:var(--mut)">Tidak ada log penanganan insiden kecelakaan pada periode <strong>' + esc(formatPeriodLabel(selectedAdminPeriod)) + '</strong>.</div>';
+    return;
+  }
+
+  container.innerHTML = '<div class="p-4 sm:p-5 rounded-2xl space-y-3" style="background:var(--card);border:1px solid var(--line)">' +
+    '<div class="flex flex-wrap items-center justify-between gap-2">' +
+    '<div class="serif text-lg font-extrabold" style="color:var(--amb)">Log Penanganan Insiden Kecelakaan</div>' +
+    '<span class="px-3 py-1 rounded-full text-xs font-extrabold" style="background:var(--inp);border:1px solid var(--line)">' + filteredInc.length + ' Log &middot; Klik untuk detail</span>' +
+    '</div>' +
+    '<div class="space-y-2">' +
+    filteredInc.map(function(inc, idx) {
+      var key = inc.id || ("inc-" + idx);
+      var isOpen = expandedIncidentKey === key;
+      var stCol = INCIDENT_STATUS_COLORS[inc.stat] || "#3d8bff";
+      var incPhotoSrc = getViolationPhotoSrc(inc);
+      return '<div class="rounded-2xl overflow-hidden" style="background:var(--inp);border:1px solid var(--line)">' +
+        '<button type="button" data-inc-toggle="' + esc(key) + '" class="w-full p-3.5 text-left flex flex-wrap items-center justify-between gap-2 cursor-pointer" aria-expanded="' + (isOpen ? "true" : "false") + '">' +
+        '<div class="min-w-0">' +
+        '<div class="font-bold text-sm truncate">' + esc(inc.korban || "Korban") + ' <span class="font-normal text-xs" style="color:var(--mut)">&middot; ' + esc(inc.lokasi || "-") + '</span></div>' +
+        '<div class="text-xs mt-0.5" style="color:var(--mut)">' + esc(formatLogTimestamp(inc.d)) + (inc.dept ? ' &middot; ' + esc(inc.dept) : '') + '</div>' +
+        '</div>' +
+        '<div class="flex items-center gap-2 shrink-0">' +
+        '<span class="px-2.5 py-1 rounded-full text-xs font-extrabold" style="background:' + stCol + '22;color:' + stCol + '">' + esc(inc.stat || "Luka Ringan") + '</span>' +
+        '<span class="text-xs font-extrabold" style="color:var(--amb)">' + (isOpen ? "Tutup &#9650;" : "Detail &#9660;") + '</span>' +
+        '</div>' +
+        '</button>' +
+        (isOpen
+          ? '<div class="px-4 pb-4 pt-2 text-xs space-y-2" style="border-top:1px solid var(--line)">' +
+            '<div class="grid sm:grid-cols-2 gap-2">' +
+            '<div><span style="color:var(--mut)">ID / Waktu:</span> <span class="font-bold">' + esc((inc.id ? inc.id + " \u00b7 " : "") + formatLogTimestamp(inc.d)) + '</span></div>' +
+            '<div><span style="color:var(--mut)">Unit / Room:</span> <span class="font-bold">' + esc(inc.unit || "-") + '</span></div>' +
+            '<div><span style="color:var(--mut)">Lokasi Kecelakaan:</span> <span class="font-bold">' + esc(inc.lokasi || "-") + '</span></div>' +
+            '<div><span style="color:var(--mut)">Petugas Penangan:</span> <span class="font-bold">' + esc((inc.nama || "-") + (inc.dept ? " (" + inc.dept + ")" : "")) + '</span></div>' +
+            '<div><span style="color:var(--mut)">Durasi Penanganan:</span> <span class="font-bold">' + esc(inc.dur || "-") + '</span></div>' +
+            (inc.fotoName ? '<div><span style="color:var(--mut)">Foto:</span> <span class="font-bold">' + esc(inc.fotoName) + '</span></div>' : '') +
+            '</div>' +
+            (inc.kronologi ? '<div><div class="font-bold mb-0.5" style="color:var(--mut)">Kronologi Kejadian</div><div class="whitespace-pre-line leading-relaxed">' + esc(inc.kronologi) + '</div></div>' : '') +
+            '<div><div class="font-bold mb-0.5" style="color:var(--mut)">Deskripsi Penanganan</div><div class="whitespace-pre-line leading-relaxed">' + esc(inc.desk || "-") + '</div></div>' +
+            (inc.p3k ? '<div><div class="font-bold mb-0.5" style="color:var(--mut)">Pemakaian Alat P3K</div><div class="whitespace-pre-line">' + esc(inc.p3k) + '</div></div>' : '') +
+            (incPhotoSrc ? '<div><div class="font-bold mb-1" style="color:var(--mut)">Foto Saat Penanganan</div><img src="' + esc(incPhotoSrc) + '" alt="Foto Penanganan" class="max-h-40 rounded-lg object-contain" style="border:1px solid var(--line)"></div>' : '') +
+            '</div>'
+          : '') +
+        '</div>';
+    }).join("") +
+    '</div>' +
+    '</div>';
+
+  container.querySelectorAll("[data-inc-toggle]").forEach(function(btn) {
+    btn.onclick = function() {
+      var k = btn.dataset.incToggle;
+      expandedIncidentKey = expandedIncidentKey === k ? null : k;
+      renderAdminIncidentLogBox(container);
+    };
+  });
+}
+
+function renderAdminPermitLogBox(container) {
+  if (!container) return;
+  var filteredPermits = getFilteredAdminPermits();
+  if (!filteredPermits.length) {
+    container.innerHTML = '<div class="p-5 rounded-2xl text-sm" style="background:var(--card);border:1px solid var(--line);color:var(--mut)">Tidak ada log pengajuan izin pekerjaan berisiko tinggi pada periode <strong>' + esc(formatPeriodLabel(selectedAdminPeriod)) + '</strong>.</div>';
+    return;
+  }
+
+  container.innerHTML = '<div class="p-4 sm:p-5 rounded-2xl space-y-3" style="background:var(--card);border:1px solid var(--line)">' +
+    '<div class="flex flex-wrap items-center justify-between gap-2">' +
+    '<div class="serif text-lg font-extrabold" style="color:var(--amb)">Log Pengajuan Izin Pekerjaan Berisiko Tinggi</div>' +
+    '<span class="px-3 py-1 rounded-full text-xs font-extrabold" style="background:var(--inp);border:1px solid var(--line)">' + filteredPermits.length + ' Log &middot; Klik untuk detail</span>' +
+    '</div>' +
+    '<div class="space-y-2">' +
+    filteredPermits.map(function(p, idx) {
+      var key = p.id || ("ptw-" + idx);
+      var isOpen = expandedPermitKey === key;
+      var col = SC[p.s] || "#888";
+      var sched = getPermitScheduleLines(p);
+      var checklistItems = getChecklistForPermit(p);
+      var chkStat = countYesChecklistItems(p);
+      var chkMap = (p && p.ceklist && typeof p.ceklist === "object") ? p.ceklist : {};
+      return '<div class="rounded-2xl overflow-hidden" style="background:var(--inp);border:1px solid var(--line)">' +
+        '<button type="button" data-ptw-toggle="' + esc(key) + '" class="w-full p-3.5 text-left flex flex-wrap items-center justify-between gap-2 cursor-pointer" aria-expanded="' + (isOpen ? "true" : "false") + '">' +
+        '<div class="min-w-0">' +
+        '<div class="font-bold text-sm truncate">' + esc(p.n || "Pemohon") + ' <span class="font-normal text-xs" style="color:var(--mut)">&middot; ' + esc(p.j || "-") + '</span></div>' +
+        '<div class="text-xs mt-0.5 leading-snug" style="color:var(--mut)"><div>' + esc(sched.dateLine) + '</div>' + (sched.jamLine ? '<div>' + esc(sched.jamLine) + '</div>' : '') + '</div>' +
+        '</div>' +
+        '<div class="flex items-center gap-2 shrink-0">' +
+        '<span class="px-2.5 py-1 rounded-full text-xs font-extrabold" style="background:' + col + '22;color:' + col + '">' + esc(p.s || "Menunggu Konfirmasi") + '</span>' +
+        '<span class="text-xs font-extrabold" style="color:var(--amb)">' + (isOpen ? "Tutup &#9650;" : "Detail &#9660;") + '</span>' +
+        '</div>' +
+        '</button>' +
+        (isOpen
+          ? '<div class="px-4 pb-4 pt-2 text-xs space-y-2" style="border-top:1px solid var(--line)">' +
+            '<div class="grid sm:grid-cols-2 gap-2">' +
+            (p.id ? '<div><span style="color:var(--mut)">ID Izin:</span> <span class="font-bold">' + esc(p.id) + '</span></div>' : '') +
+            '<div><span style="color:var(--mut)">Jenis &amp; Lokasi:</span> <span class="font-bold">' + esc(p.j || "-") + '</span></div>' +
+            (p.deskripsiPekerjaan ? '<div class="sm:col-span-2"><span style="color:var(--mut)">Deskripsi Pekerjaan:</span> <span class="font-bold whitespace-pre-line">' + esc(p.deskripsiPekerjaan) + '</span></div>' : '') +
+            '<div class="flex items-start gap-1.5"><span style="color:var(--mut)">Jadwal:</span><div class="font-bold leading-snug"><div>' + esc(sched.dateLine) + '</div>' + (sched.jamLine ? '<div>' + esc(sched.jamLine) + '</div>' : '') + '</div></div>' +
+            (p.wa ? '<div><span style="color:var(--mut)">WhatsApp:</span> <span class="font-bold">' + esc(p.wa) + '</span></div>' : '') +
+            '</div>' +
+            (p.tim ? '<div><div class="font-bold mb-0.5" style="color:var(--mut)">Anggota Pekerja</div><div class="whitespace-pre-line">' + esc(p.tim) + '</div></div>' : '') +
+            (p.tahap ? '<div><div class="font-bold mb-0.5" style="color:var(--mut)">Tahapan Pekerjaan</div><div class="whitespace-pre-line leading-relaxed">' + esc(p.tahap) + '</div></div>' : '') +
+            ((p.jsaAktivitas || p.jsaBahaya || p.jsaPengendalian || p.jsaPj)
+              ? '<div class="p-3 rounded-xl space-y-1" style="background:var(--card);border:1px solid var(--line)">' +
+                '<div class="font-extrabold" style="color:var(--amb)">JSA</div>' +
+                (p.jsaAktivitas ? '<div><span style="color:var(--mut)">Aktivitas:</span> <span class="whitespace-pre-line">' + esc(p.jsaAktivitas) + '</span></div>' : '') +
+                (p.jsaBahaya ? '<div><span style="color:var(--mut)">Bahaya:</span> <span class="whitespace-pre-line">' + esc(p.jsaBahaya) + '</span></div>' : '') +
+                (p.jsaPengendalian ? '<div><span style="color:var(--mut)">Pengendalian:</span> <span class="whitespace-pre-line">' + esc(p.jsaPengendalian) + '</span></div>' : '') +
+                (p.jsaPj ? '<div><span style="color:var(--mut)">Penanggung Jawab:</span> <span class="font-bold">' + esc(p.jsaPj) + '</span></div>' : '') +
+                '</div>'
+              : '') +
+            '<div class="p-3 rounded-xl space-y-2" style="background:var(--card);border:1px solid var(--line)">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2">' +
+            '<div class="font-extrabold" style="color:var(--amb)">Hasil Ceklist HSE</div>' +
+            (checklistItems.length
+              ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold" style="background:var(--inp);border:1px solid var(--line)">Yes: ' + chkStat.yes + ' / ' + chkStat.total + '</span>'
+              : '<span class="text-[11px]" style="color:var(--mut)">Belum ada template ceklist khusus</span>') +
+            '</div>' +
+            (checklistItems.length
+              ? '<div class="space-y-1.5">' + checklistItems.map(function(qText, qIdx) {
+                  var ans = chkMap[qIdx] || "Belum Diisi";
+                  var ansColor = ans === "Yes" ? "#10b981" : (ans === "No" ? "var(--red)" : "var(--mut)");
+                  return '<div class="flex items-start justify-between gap-3 py-1.5" style="border-top:' + (qIdx ? '1px solid var(--line)' : 'none') + '">' +
+                    '<span class="leading-snug">' + (qIdx + 1) + '. ' + esc(qText) + '</span>' +
+                    '<span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold shrink-0" style="background:' + (ans === "Belum Diisi" ? "var(--inp)" : ansColor + "22") + ';color:' + ansColor + '">' + esc(ans) + '</span>' +
+                    '</div>';
+                }).join("") + '</div>'
+              : '<div style="color:var(--mut)">Tidak ada item ceklist HSE yang tercatat untuk jenis pekerjaan ini.</div>') +
+            '</div>' +
+            '</div>'
+          : '') +
+        '</div>';
+    }).join("") +
+    '</div>' +
+    '</div>';
+
+  container.querySelectorAll("[data-ptw-toggle]").forEach(function(btn) {
+    btn.onclick = function() {
+      var k = btn.dataset.ptwToggle;
+      expandedPermitKey = expandedPermitKey === k ? null : k;
+      renderAdminPermitLogBox(container);
+    };
+  });
+}
+
+function buildCombinedMonthlyReportHtml() {
+  var periodTitle = formatPeriodLabel(selectedAdminPeriod);
+  var filteredPermits = getFilteredAdminPermits();
+  var filteredInc = getFilteredAdminIncidents();
+  var filteredVio = getFilteredViolations();
+  var filteredB3 = getFilteredB3Waste();
+  var ptwStats = buildPermitRingStats(filteredPermits);
+  var incStats = buildIncidentRingStats(filteredInc);
+  var vioStats = buildViolationRingStats(filteredVio);
+  var b3Stats = buildB3WasteRingStats(filteredB3);
+  var vioSummary = vioStats.summary;
+  var printedAt = hari(new Date()) + ", " + jam(new Date()) + " WIB";
+
+  var renderPrintDonutSvg = function(statsObj, unitLabel) {
+    var radius = 34;
+    var circumference = 2 * Math.PI * radius;
+    var total = Number(statsObj.total) || 0;
+    var offset = 0;
+
+    if (total <= 0) {
+      return '<svg width="96" height="96" viewBox="0 0 96 96" style="flex-shrink:0;display:block" aria-hidden="true">' +
+        '<circle cx="48" cy="48" r="' + radius + '" fill="none" stroke="#e2e8f0" stroke-width="14"></circle>' +
+        '<text x="48" y="46" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="800">0</text>' +
+        '<text x="48" y="59" text-anchor="middle" fill="#64748b" font-size="9" font-weight="700">' + esc(unitLabel) + '</text>' +
+        '</svg>';
+    }
+
+    var segments = (statsObj.rows || []).filter(function(r) { return (Number(r.count) || 0) > 0; }).map(function(r) {
+      var val = Number(r.count) || 0;
+      var frac = val / total;
+      var dash = frac * circumference;
+      var seg = '<circle cx="48" cy="48" r="' + radius + '" fill="none" stroke="' + esc(r.color || "#7a4c26") + '" stroke-width="14" stroke-dasharray="' + dash.toFixed(2) + ' ' + circumference.toFixed(2) + '" stroke-dashoffset="' + (-offset).toFixed(2) + '" transform="rotate(-90 48 48)"></circle>';
+      offset += dash;
+      return seg;
+    }).join("");
+
+    return '<svg width="96" height="96" viewBox="0 0 96 96" style="flex-shrink:0;display:block" aria-hidden="true">' +
+      '<circle cx="48" cy="48" r="' + radius + '" fill="none" stroke="#f1f5f9" stroke-width="14"></circle>' +
+      segments +
+      '<text x="48" y="46" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="800">' + total + '</text>' +
+      '<text x="48" y="59" text-anchor="middle" fill="#64748b" font-size="9" font-weight="700">' + esc(unitLabel) + '</text>' +
+      '</svg>';
+  };
+
+  var renderPrintChartCard = function(title, unitLabel, statsObj) {
+    return '<div class="pr-section" style="border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px;background:#ffffff">' +
+      '<div style="font-weight:800;font-size:12px;color:#0f172a;margin-bottom:10px">' + esc(title) + '</div>' +
+      '<div style="display:flex;align-items:center;gap:14px">' +
+      renderPrintDonutSvg(statsObj, unitLabel) +
+      '<div style="flex:1;display:flex;flex-direction:column;gap:4px">' +
+      statsObj.rows.map(function(r) {
+        return '<div style="display:flex;align-items:center;justify-content:space-between;font-size:10px;padding:3px 7px;border-radius:6px;background:#f8fafc;border:1px solid #e2e8f0">' +
+          '<span style="display:flex;align-items:center;gap:6px;font-weight:600;color:#1e293b">' +
+          '<span style="width:8px;height:8px;border-radius:999px;background:' + r.color + ';display:inline-block"></span>' +
+          '<span>' + esc(r.label) + '</span>' +
+          '</span>' +
+          '<span style="font-weight:800;color:#334155">' + r.count + ' (' + r.pct + '%)</span>' +
+          '</div>';
+      }).join("") +
+      '</div>' +
+      '</div>' +
+      '</div>';
+  };
+
+  var incRowsHtml = filteredInc.length
+    ? filteredInc.map(function(inc, i) {
+        var stCol = INCIDENT_STATUS_COLORS[inc.stat] || "#334155";
+        var incPhotoSrc = getViolationPhotoSrc(inc);
+        return '<tr>' +
+          '<td style="text-align:center;width:28px">' + (i + 1) + '</td>' +
+          '<td><div style="font-weight:700">' + esc(inc.id || "-") + '</div><div style="font-size:9.5px;color:#475569">' + esc(formatLogTimestamp(inc.d)) + '</div></td>' +
+          '<td><div style="font-weight:700">' + esc(inc.korban || "-") + '</div><div style="font-size:9.5px;color:#475569">Unit/Room: ' + esc(inc.unit || "-") + '</div></td>' +
+          '<td>' + esc(inc.lokasi || "-") + '</td>' +
+          '<td><div>' + esc(inc.nama || "-") + '</div><div style="font-size:9.5px;color:#475569">' + esc(inc.dept || "-") + ' · Durasi: ' + esc(inc.dur || "-") + '</div></td>' +
+          '<td><span style="display:inline-block;padding:2px 7px;border-radius:999px;font-weight:800;font-size:9.5px;background:' + stCol + '20;color:' + stCol + '">' + esc(inc.stat || "-") + '</span></td>' +
+          '<td>' +
+          (inc.kronologi ? '<div style="margin-bottom:4px"><strong>Kronologi:</strong> <span style="white-space:pre-line">' + esc(inc.kronologi) + '</span></div>' : '') +
+          '<div style="white-space:pre-line"><strong>Penanganan:</strong> ' + esc(inc.desk || "-") + '</div>' +
+          (inc.p3k ? '<div style="margin-top:4px;font-size:9.5px;color:#334155"><strong>P3K:</strong> ' + esc(inc.p3k.replace(/\n/g, ", ")) + '</div>' : '') +
+          (incPhotoSrc
+            ? '<div style="margin-top:6px"><img src="' + esc(incPhotoSrc) + '" alt="Foto Penanganan" style="max-width:130px;max-height:85px;object-fit:cover;border-radius:6px;border:1px solid #cbd5e1">' + (inc.fotoName ? '<div style="font-size:9px;color:#475569;margin-top:2px">' + esc(inc.fotoName) + '</div>' : '') + '</div>'
+            : (inc.fotoName ? '<div style="margin-top:4px;font-size:9.5px;color:#475569">Foto: ' + esc(inc.fotoName) + '</div>' : '')) +
+          '</td>' +
+          '</tr>';
+      }).join("")
+    : '<tr><td colspan="7" style="text-align:center;color:#64748b;padding:12px">Tidak ada data insiden kecelakaan pada periode ini.</td></tr>';
+
+  var ptwRowsHtml = filteredPermits.length
+    ? filteredPermits.map(function(p, i) {
+        var col = SC[p.s] || "#334155";
+        var sched = getPermitScheduleLines(p);
+        var chkList = getChecklistForPermit(p);
+        var chkStat = countYesChecklistItems(p);
+        var chkInfo = chkList.length ? ("Ceklist HSE: " + chkStat.yes + "/" + chkStat.total + " Yes") : "Ceklist: -";
+        return '<tr>' +
+          '<td style="text-align:center;width:28px">' + (i + 1) + '</td>' +
+          '<td><div style="font-weight:700">' + esc(p.id || "-") + '</div><div style="font-size:9.5px;color:#475569">' + esc(sched.dateLine) + '</div>' + (sched.jamLine ? '<div style="font-size:9.5px;color:#475569">' + esc(sched.jamLine) + '</div>' : '') + '</td>' +
+          '<td><div style="font-weight:700">' + esc(p.pemohon || p.n || "-") + '</div><div style="font-size:9.5px;color:#475569">' + esc(p.dept || "-") + (p.wa ? " · " + esc(p.wa) : "") + '</div></td>' +
+          '<td><div style="font-weight:700">' + esc(p.jenis || "-") + '</div><div style="font-size:9.5px;color:#475569">Lokasi: ' + esc(p.lokasi || "-") + '</div>' + (p.deskripsiPekerjaan ? '<div style="font-size:9.5px;color:#334155;margin-top:2px">' + esc(p.deskripsiPekerjaan) + '</div>' : '') + '</td>' +
+          '<td><div style="font-size:9.5px;color:#334155">' + esc(chkInfo) + '</div>' +
+          (p.jsaPj ? '<div style="font-size:9.5px;color:#475569">PJ JSA: ' + esc(p.jsaPj) + '</div>' : '') +
+          '</td>' +
+          '<td><span style="display:inline-block;padding:2px 7px;border-radius:999px;font-weight:800;font-size:9.5px;background:' + col + '20;color:' + col + '">' + esc(p.s || "-") + '</span></td>' +
+          '</tr>';
+      }).join("")
+    : '<tr><td colspan="6" style="text-align:center;color:#64748b;padding:12px">Tidak ada data pengajuan izin pekerjaan berisiko tinggi pada periode ini.</td></tr>';
+
+  var vioDeptSummaryRows = vioSummary.rows.map(function(r, i) {
+    return '<tr>' +
+      '<td style="text-align:center;width:28px">' + (i + 1) + '</td>' +
+      '<td style="font-weight:700">' + esc(r.dept) + (r.isHighest ? ' (Poin Tertinggi)' : '') + '</td>' +
+      '<td style="text-align:center">' + r.cases + '</td>' +
+      '<td style="text-align:right;font-weight:800;color:' + r.badgeColor + '">' + r.points + ' Poin</td>' +
+      '<td style="font-weight:700;color:' + r.badgeColor + '">' + esc(r.statusLabel) + '</td>' +
+      '</tr>';
+  }).join("");
+
+  var vioDetailRowsHtml = filteredVio.length
+    ? filteredVio.map(function(v, i) {
+        var tglDisp = v.tanggal ? fd(v.tanggal) : formatLogTimestamp(v.d);
+        var wktDisp = v.waktu || (jam(new Date(v.d || Date.now())) + " WIB");
+        var photoSrc = getViolationPhotoSrc(v);
+        return '<tr>' +
+          '<td style="text-align:center;width:28px">' + (i + 1) + '</td>' +
+          '<td><div style="font-weight:700">' + esc(wktDisp) + '</div><div style="font-size:9.5px;color:#475569">' + esc(tglDisp) + '</div></td>' +
+          '<td style="font-weight:700">' + esc(v.pelanggar || "-") + '</td>' +
+          '<td style="font-weight:700">' + esc(v.dept || "-") + '</td>' +
+          '<td>' + esc(v.lokasi || "-") + '</td>' +
+          '<td><div>' + esc(v.jenis || "-") + '</div>' +
+          (photoSrc
+            ? '<div style="margin-top:6px"><img src="' + esc(photoSrc) + '" alt="Foto Pelanggaran" style="max-width:130px;max-height:85px;object-fit:cover;border-radius:6px;border:1px solid #cbd5e1">' + (v.fotoName ? '<div style="font-size:9px;color:#475569;margin-top:2px">' + esc(v.fotoName) + '</div>' : '') + '</div>'
+            : (v.fotoName ? '<div style="margin-top:4px;font-size:9.5px;color:#475569">Foto: ' + esc(v.fotoName) + '</div>' : '')) +
+          '</td>' +
+          '<td style="text-align:right;font-weight:800;color:#dc2626">+' + esc(v.poin) + ' Poin</td>' +
+          '</tr>';
+      }).join("")
+    : '<tr><td colspan="7" style="text-align:center;color:#64748b;padding:12px">Tidak ada catatan pelanggaran keselamatan pada periode ini.</td></tr>';
+
+  var b3DetailRowsHtml = filteredB3.length
+    ? filteredB3.map(function(b, i) {
+        var tglDisp = b.tanggal ? fd(b.tanggal) : formatLogTimestamp(b.d);
+        var jamDisp = b.jam || (jam(new Date(b.d || Date.now())) + " WIB");
+        return '<tr>' +
+          '<td style="text-align:center;width:28px">' + (i + 1) + '</td>' +
+          '<td><div style="font-weight:700">' + esc(tglDisp) + '</div><div style="font-size:9.5px;color:#475569">' + esc(jamDisp) + '</div></td>' +
+          '<td style="font-weight:700">' + esc(b.nama || "-") + '</td>' +
+          '<td style="font-weight:700">' + esc(b.dept || "-") + '</td>' +
+          '<td>' + esc(b.jenisLimbah || "-") + '</td>' +
+          '<td><div>Sumber: ' + esc(b.sumberLimbah || "-") + '</div><div style="font-size:9.5px;color:#475569">Bentuk: ' + esc(b.bentukLimbah || "-") + '</div></td>' +
+          '<td style="text-align:right;font-weight:800;color:#7a4c26">' + esc(b.jumlahKg) + ' Kg</td>' +
+          '</tr>';
+      }).join("")
+    : '<tr><td colspan="7" style="text-align:center;color:#64748b;padding:12px">Tidak ada data penyerahan limbah B3 pada periode ini.</td></tr>';
+
+  return '<div>' +
+    '<div class="pr-section" style="display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #7a4c26;padding-bottom:10px;margin-bottom:14px">' +
+    '<div>' +
+    '<div style="font-size:10px;font-weight:800;letter-spacing:0.08em;color:#7a4c26;text-transform:uppercase">SUDIRMAN HILL RESIDENCES &middot; HEALTH, SAFETY &amp; ENVIRONMENT (HSE)</div>' +
+    '<div class="serif" style="font-size:20px;font-weight:800;color:#0f172a;margin-top:2px">LAPORAN BULANAN KESELAMATAN KERJA</div>' +
+    '<div style="font-size:11px;font-weight:700;color:#334155;margin-top:2px">Periode Laporan: ' + esc(periodTitle) + '</div>' +
+    '</div>' +
+    '<div style="text-align:right;font-size:9.5px;color:#64748b">' +
+    '<div>Dicetak pada:</div>' +
+    '<div style="font-weight:700;color:#1e293b">' + esc(printedAt) + '</div>' +
+    '</div>' +
+    '</div>' +
+
+    '<div style="margin-bottom:14px">' +
+    '<div style="font-size:12px;font-weight:800;color:#7a4c26;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px">1. Ringkasan Grafik Statistik</div>' +
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">' +
+    renderPrintChartCard("Permohonan Pekerjaan Berisiko Tinggi", "Izin", ptwStats) +
+    renderPrintChartCard("Penanganan Insiden Kecelakaan", "Laporan", incStats) +
+    renderPrintChartCard("Pelanggaran Keselamatan Departemen", "Poin", vioStats) +
+    '</div>' +
+    '</div>' +
+
+    '<div style="margin-bottom:14px">' +
+    '<div style="font-size:12px;font-weight:800;color:#7a4c26;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px">2. Log Penanganan Insiden Kecelakaan (' + filteredInc.length + ' Laporan)</div>' +
+    '<table class="pr-table">' +
+    '<thead><tr>' +
+    '<th style="text-align:center">No</th>' +
+    '<th>ID &amp; Waktu</th>' +
+    '<th>Korban &amp; Unit</th>' +
+    '<th>Lokasi</th>' +
+    '<th>Penangan &amp; Durasi</th>' +
+    '<th>Status</th>' +
+    '<th>Deskripsi Penanganan &amp; P3K</th>' +
+    '</tr></thead>' +
+    '<tbody>' + incRowsHtml + '</tbody>' +
+    '</table>' +
+    '</div>' +
+
+    '<div style="margin-bottom:14px">' +
+    '<div style="font-size:12px;font-weight:800;color:#7a4c26;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px">3. Log Pengajuan Izin Pekerjaan Berisiko Tinggi (' + filteredPermits.length + ' Pengajuan)</div>' +
+    '<table class="pr-table">' +
+    '<thead><tr>' +
+    '<th style="text-align:center">No</th>' +
+    '<th>ID &amp; Jadwal</th>' +
+    '<th>Pemohon &amp; Dept</th>' +
+    '<th>Jenis Pekerjaan &amp; Lokasi</th>' +
+    '<th>Verifikasi HSE &amp; PJ</th>' +
+    '<th>Status</th>' +
+    '</tr></thead>' +
+    '<tbody>' + ptwRowsHtml + '</tbody>' +
+    '</table>' +
+    '</div>' +
+
+    '<div class="pr-section" style="margin-bottom:14px">' +
+    '<div style="font-size:12px;font-weight:800;color:#7a4c26;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px">4A. Rekap Akumulasi Poin Pelanggaran Per Departemen (Total: ' + vioSummary.totalAllPoints + ' Poin)</div>' +
+    '<table class="pr-table">' +
+    '<thead><tr>' +
+    '<th style="text-align:center">No</th>' +
+    '<th>Departemen</th>' +
+    '<th style="text-align:center">Jumlah Kasus</th>' +
+    '<th style="text-align:right">Akumulasi Poin</th>' +
+    '<th>Status Warning</th>' +
+    '</tr></thead>' +
+    '<tbody>' + vioDeptSummaryRows + '</tbody>' +
+    '</table>' +
+    '</div>' +
+
+    '<div class="pr-section" style="margin-bottom:14px">' +
+    '<div style="font-size:12px;font-weight:800;color:#7a4c26;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px">4B. Rincian Log Pelanggaran Keselamatan (' + filteredVio.length + ' Catatan)</div>' +
+    '<table class="pr-table">' +
+    '<thead><tr>' +
+    '<th style="text-align:center">No</th>' +
+    '<th>Waktu &amp; Tanggal</th>' +
+    '<th>Nama Pelanggar</th>' +
+    '<th>Departemen</th>' +
+    '<th>Lokasi Pelanggaran</th>' +
+    '<th>Jenis Pelanggaran &amp; Foto</th>' +
+    '<th style="text-align:right">Point Hukuman</th>' +
+    '</tr></thead>' +
+    '<tbody>' + vioDetailRowsHtml + '</tbody>' +
+    '</table>' +
+    '</div>' +
+
+    '<div class="pr-section">' +
+    '<div style="font-size:12px;font-weight:800;color:#7a4c26;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px">5. Log Penyerahan Sampah Limbah B3 (Total: ' + b3Stats.total + ' Kg · ' + filteredB3.length + ' Catatan)</div>' +
+    '<table class="pr-table">' +
+    '<thead><tr>' +
+    '<th style="text-align:center">No</th>' +
+    '<th>Tanggal &amp; Jam</th>' +
+    '<th>Nama Penyerah</th>' +
+    '<th>Departemen</th>' +
+    '<th>Jenis Limbah B3</th>' +
+    '<th>Sumber &amp; Bentuk</th>' +
+    '<th style="text-align:right">Jumlah (Kg)</th>' +
+    '</tr></thead>' +
+    '<tbody>' + b3DetailRowsHtml + '</tbody>' +
+    '</table>' +
+    '</div>' +
+    '</div>';
+}
+
+function triggerCombinedMonthlyPrint() {
+  var sheet = $("#printReportSheet");
+  if (!sheet) return;
+  sheet.innerHTML = buildCombinedMonthlyReportHtml();
+  var prevTitle = document.title;
+  var safePeriod = formatPeriodLabel(selectedAdminPeriod).replace(/\s+/g, "_");
+  document.title = "Laporan_Bulanan_HSE_SHR_" + safePeriod;
+  setTimeout(function() {
+    window.print();
+    setTimeout(function() {
+      document.title = prevTitle;
+    }, 500);
+  }, 120);
+}
+
+function buildB3WasteReportHtml() {
+  var periodTitle = formatPeriodLabel(selectedAdminPeriod);
+  var filteredB3 = getFilteredB3Waste();
+  var b3Stats = buildB3WasteRingStats(filteredB3);
+  var printedAt = hari(new Date()) + ", " + jam(new Date()) + " WIB";
+
+  var b3DetailRowsHtml = filteredB3.length
+    ? filteredB3.map(function(b, i) {
+        var tglDisp = b.tanggal ? fd(b.tanggal) : formatLogTimestamp(b.d);
+        var jamDisp = b.jam || (jam(new Date(b.d || Date.now())) + " WIB");
+        return '<tr>' +
+          '<td style="text-align:center;width:28px">' + (i + 1) + '</td>' +
+          '<td><div style="font-weight:700">' + esc(tglDisp) + '</div><div style="font-size:9.5px;color:#475569">' + esc(jamDisp) + '</div></td>' +
+          '<td style="font-weight:700">' + esc(b.nama || "-") + '</td>' +
+          '<td style="font-weight:700">' + esc(b.dept || "-") + '</td>' +
+          '<td>' + esc(b.jenisLimbah || "-") + '</td>' +
+          '<td><div>Sumber: ' + esc(b.sumberLimbah || "-") + '</div><div style="font-size:9.5px;color:#475569">Bentuk: ' + esc(b.bentukLimbah || "-") + '</div></td>' +
+          '<td style="text-align:right;font-weight:800;color:#7a4c26">' + esc(b.jumlahKg) + ' Kg</td>' +
+          '</tr>';
+      }).join("")
+    : '<tr><td colspan="7" style="text-align:center;color:#64748b;padding:12px">Tidak ada data penyerahan limbah B3 pada periode ini.</td></tr>';
+
+  var b3DeptSummaryRows = b3Stats.rows.length
+    ? b3Stats.rows.map(function(r, i) {
+        return '<tr>' +
+          '<td style="text-align:center;width:28px">' + (i + 1) + '</td>' +
+          '<td style="font-weight:700">' + esc(r.label) + '</td>' +
+          '<td style="text-align:right;font-weight:800;color:#7a4c26">' + esc(r.count) + ' Kg</td>' +
+          '<td style="text-align:right;font-weight:700;color:#334155">' + r.pct + '%</td>' +
+          '</tr>';
+      }).join("")
+    : '<tr><td colspan="4" style="text-align:center;color:#64748b;padding:12px">Belum ada rekap per departemen pada periode ini.</td></tr>';
+
+  return '<div>' +
+    '<div class="pr-section" style="display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #7a4c26;padding-bottom:10px;margin-bottom:14px">' +
+    '<div>' +
+    '<div style="font-size:10px;font-weight:800;letter-spacing:0.08em;color:#7a4c26;text-transform:uppercase">SUDIRMAN HILL RESIDENCES &middot; HEALTH, SAFETY &amp; ENVIRONMENT (HSE)</div>' +
+    '<div class="serif" style="font-size:20px;font-weight:800;color:#0f172a;margin-top:2px">LAPORAN PENYERAHAN SAMPAH LIMBAH B3</div>' +
+    '<div style="font-size:11px;font-weight:700;color:#334155;margin-top:2px">Periode Laporan: ' + esc(periodTitle) + ' &middot; Total: ' + b3Stats.total + ' Kg</div>' +
+    '</div>' +
+    '<div style="text-align:right;font-size:9.5px;color:#64748b">' +
+    '<div>Dicetak pada:</div>' +
+    '<div style="font-weight:700;color:#1e293b">' + esc(printedAt) + '</div>' +
+    '</div>' +
+    '</div>' +
+
+    '<div class="pr-section" style="margin-bottom:14px">' +
+    '<div style="font-size:12px;font-weight:800;color:#7a4c26;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px">1. Rekap Penyerahan Limbah B3 Per Departemen (Total: ' + b3Stats.total + ' Kg)</div>' +
+    '<table class="pr-table">' +
+    '<thead><tr>' +
+    '<th style="text-align:center">No</th>' +
+    '<th>Departemen Penyerah</th>' +
+    '<th style="text-align:right">Total (Kg)</th>' +
+    '<th style="text-align:right">Proporsi</th>' +
+    '</tr></thead>' +
+    '<tbody>' + b3DeptSummaryRows + '</tbody>' +
+    '</table>' +
+    '</div>' +
+
+    '<div class="pr-section">' +
+    '<div style="font-size:12px;font-weight:800;color:#7a4c26;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px">2. Log Rincian Penyerahan Sampah Limbah B3 (' + filteredB3.length + ' Catatan)</div>' +
+    '<table class="pr-table">' +
+    '<thead><tr>' +
+    '<th style="text-align:center">No</th>' +
+    '<th>Tanggal &amp; Jam</th>' +
+    '<th>Nama Penyerah</th>' +
+    '<th>Departemen</th>' +
+    '<th>Jenis Limbah B3</th>' +
+    '<th>Sumber &amp; Bentuk</th>' +
+    '<th style="text-align:right">Jumlah (Kg)</th>' +
+    '</tr></thead>' +
+    '<tbody>' + b3DetailRowsHtml + '</tbody>' +
+    '</table>' +
+    '</div>' +
+    '</div>';
+}
+
+function triggerB3WasteMonthlyPrint() {
+  var sheet = $("#printReportSheet");
+  if (!sheet) return;
+  sheet.innerHTML = buildB3WasteReportHtml();
+  var prevTitle = document.title;
+  var safePeriod = formatPeriodLabel(selectedAdminPeriod).replace(/\s+/g, "_");
+  document.title = "Laporan_Limbah_B3_HSE_SHR_" + safePeriod;
+  setTimeout(function() {
+    window.print();
+    setTimeout(function() {
+      document.title = prevTitle;
+    }, 500);
+  }, 120);
+}
+
+function renderAdminPermitResponseTable() {
+  var dash = $("#adminEmptyDash");
+  if (!dash) return;
+  var folderStyle = function(f) {
+    return f === activeAdminFolder
+      ? "background:var(--amb);color:var(--onamb);border-color:var(--amb)"
+      : "background:var(--card);color:var(--ink);border-color:var(--line)";
+  };
+
+  var periodOptions = getAvailablePeriodOptions();
+  if (selectedAdminPeriod !== "ALL" && periodOptions.indexOf(selectedAdminPeriod) === -1) {
+    periodOptions.unshift(selectedAdminPeriod);
+  }
+
+  dash.innerHTML = '<div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4" style="border-bottom:1px solid var(--line)">' +
+    '<div class="flex flex-wrap items-center gap-2">' +
+    '<label for="adminPeriodSel" class="text-xs font-extrabold uppercase tracking-wider" style="color:var(--mut)">Periode Laporan:</label>' +
+    '<select id="adminPeriodSel" class="inp" style="width:auto;padding:.45rem .8rem;font-size:.82rem;font-weight:700">' +
+    '<option value="ALL"' + (selectedAdminPeriod === "ALL" ? " selected" : "") + '>Semua Periode</option>' +
+    periodOptions.map(function(ym) {
+      return '<option value="' + esc(ym) + '"' + (selectedAdminPeriod === ym ? " selected" : "") + '>' + esc(formatPeriodLabel(ym)) + '</option>';
+    }).join("") +
+    '</select>' +
+    '</div>' +
+    '<button type="button" id="btnPrintMonthlyReport" class="px-4 py-2 rounded-xl text-xs font-extrabold cursor-pointer flex items-center gap-1.5 shadow-sm" style="background:var(--amb);color:var(--onamb)">&#128424;&#65039; Cetak / Simpan PDF Laporan Bulanan</button>' +
+    '</div>' +
+    '<div class="flex flex-wrap gap-2.5 pb-4 mb-5" style="border-bottom:1px solid var(--line)" role="tablist" aria-label="Folder Admin">' +
+    '<button type="button" data-admin-folder="grafik" class="px-4 py-2.5 rounded-xl text-xs font-extrabold cursor-pointer transition" style="border:1px solid;' + folderStyle("grafik") + '">&#128193; Grafik</button>' +
+    '<button type="button" data-admin-folder="respon" class="px-4 py-2.5 rounded-xl text-xs font-extrabold cursor-pointer transition" style="border:1px solid;' + folderStyle("respon") + '">&#128193; Respon Permohonan Izin Pekerjaan Berisiko Tinggi</button>' +
+    '<button type="button" data-admin-folder="log_insiden" class="px-4 py-2.5 rounded-xl text-xs font-extrabold cursor-pointer transition" style="border:1px solid;' + folderStyle("log_insiden") + '">&#128193; Log Penanganan Insiden Kecelakaan</button>' +
+    '<button type="button" data-admin-folder="log_izin" class="px-4 py-2.5 rounded-xl text-xs font-extrabold cursor-pointer transition" style="border:1px solid;' + folderStyle("log_izin") + '">&#128193; Log Pengajuan Izin Pekerjaan Berisiko Tinggi</button>' +
+    '<button type="button" data-admin-folder="pelanggaran" class="px-4 py-2.5 rounded-xl text-xs font-extrabold cursor-pointer transition" style="border:1px solid;' + folderStyle("pelanggaran") + '">&#128193; Pelanggaran Keselamatan</button>' +
+    '<button type="button" data-admin-folder="limbah_b3" class="px-4 py-2.5 rounded-xl text-xs font-extrabold cursor-pointer transition" style="border:1px solid;' + folderStyle("limbah_b3") + '">&#128193; Log Penyerahan Limbah B3</button>' +
+    '</div>' +
+    '<div id="adminFolderContent"></div>';
+
+  var periodSel = $("#adminPeriodSel");
+  if (periodSel) {
+    periodSel.onchange = function() {
+      selectedAdminPeriod = periodSel.value;
+      renderAdminPermitResponseTable();
+    };
+  }
+
+  var printBtn = $("#btnPrintMonthlyReport");
+  if (printBtn) {
+    printBtn.onclick = function() {
+      triggerCombinedMonthlyPrint();
+    };
+  }
+
+  dash.querySelectorAll("[data-admin-folder]").forEach(function(btn) {
+    btn.onclick = function() {
+      activeAdminFolder = btn.dataset.adminFolder;
+      renderAdminPermitResponseTable();
+    };
+  });
+
+  var contentEl = $("#adminFolderContent");
+  if (activeAdminFolder === "respon") {
+    renderAdminPermitResponseBox(contentEl);
+  } else if (activeAdminFolder === "log_insiden") {
+    renderAdminIncidentLogBox(contentEl);
+  } else if (activeAdminFolder === "log_izin") {
+    renderAdminPermitLogBox(contentEl);
+  } else if (activeAdminFolder === "pelanggaran") {
+    renderAdminViolationFolder(contentEl);
+  } else if (activeAdminFolder === "limbah_b3") {
+    renderAdminB3WasteLogBox(contentEl);
+  } else {
+    renderAdminGrafikFolder(contentEl);
+  }
+}
+
+function syncAdminView() {
+  var emptyDash = $("#adminEmptyDash");
+  var logoutBtn = $("#btnAdminLogout");
+  var refreshBtn = $("#btnAdminRefresh");
+  var subEl = $("#adminSub");
+  if (!adminLoggedIn) {
+    clearInterval(violationClockTimer);
+    adminLoginFrm.classList.remove("hidden");
+    if (emptyDash) emptyDash.classList.add("hidden");
+    if (logoutBtn) logoutBtn.classList.add("hidden");
+    if (refreshBtn) refreshBtn.classList.add("hidden");
+    if (subEl) subEl.textContent = "Masuk menggunakan password admin untuk membuka dashboard.";
+    return;
+  }
+  adminLoginFrm.classList.add("hidden");
+  if (emptyDash) {
+    emptyDash.classList.remove("hidden");
+    renderAdminPermitResponseTable();
+  }
+  if (logoutBtn) logoutBtn.classList.remove("hidden");
+  if (refreshBtn) refreshBtn.classList.remove("hidden");
+  if (subEl) subEl.textContent = "Dashboard Admin";
+}
+
+$("#btnAdmin").onclick = function() {
+  syncAdminView();
+  openDialogSafely(dlgAdmin);
+};
+$("#dAdminX").onclick = function() { closeDialogSafely(dlgAdmin); };
+$("#btnAdminRefresh").onclick = function() { syncFromGoogleSheets(false); };
+$("#btnRefreshPublic").onclick = function() { syncFromGoogleSheets(false); };
+
+$("#btnAdminLogout").onclick = function() {
+  adminLoggedIn = false;
+  if ($("#adminPassInp")) $("#adminPassInp").value = "";
+  if ($("#adminLoginErr")) $("#adminLoginErr").textContent = "";
+  syncAdminView();
+};
+
+adminLoginFrm.onsubmit = async function(e) {
+  e.preventDefault();
+  var passInp = $("#adminPassInp");
+  var pass = (passInp && passInp.value ? passInp.value : "").trim();
+  var errEl = $("#adminLoginErr");
+  var submitBtn = $("#btnAdminLoginSubmit");
+  if (!pass) return;
+
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Memeriksa...";
+  }
+
+  var activePasscode = ADMIN_PASSCODE || "hse2026";
+  try {
+    if (isGasEnv()) {
+      var res = await callGasServer("getAdminConfig", { forceRefresh: true });
+      if (res && typeof res.adminPassword === "string" && res.adminPassword.trim()) {
+        activePasscode = res.adminPassword.trim();
+        ADMIN_PASSCODE = activePasscode;
+        sv(ADMIN_PASSCODE_KEY, activePasscode);
+      }
+    } else {
+      activePasscode = ld(ADMIN_PASSCODE_KEY, "hse2026");
+    }
+  } catch (err) {
+    activePasscode = ld(ADMIN_PASSCODE_KEY, "hse2026");
+  } finally {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Masuk";
+    }
+  }
+
+  if (pass !== activePasscode) {
+    if (errEl) errEl.textContent = "Password admin salah. Pastikan nilai di tab 'Admin' sudah sesuai.";
+    return;
+  }
+  if (errEl) errEl.textContent = "";
+  adminLoggedIn = true;
+  syncAdminView();
+  syncFromGoogleSheets(true);
+};
+
+frm.onsubmit = async function(e) {
+  e.preventDefault();
+  var d = extractFormPayload(frm);
+  var er = $("#err");
+  var submitBtn = $("#frmSubmitBtn");
+  if (er) er.textContent = "";
+
+  if (cur === "ptw") {
+    var mIn = $("#mIn");
+    var p = mIn ? mIn.value.trim() : "";
+    if (p) { members.push(p); if (mIn) mIn.value = ""; drawM(); }
+    d.tim = members.join("\n");
+    var t = new Date();
+    var iso = tanggalIsoLokal(t);
+    if (!d.jenis) { if (er) er.textContent = "Jenis Pekerjaan wajib dipilih."; return; }
+    var need = {
+      nama: "Nama Pemohon",
+      lokasi: "Lokasi Pekerjaan",
+      deskripsiPekerjaan: "Deskripsi Pekerjaan",
+      dept: "Departemen / Kontraktor",
+      wa: "Nomor WhatsApp Pemohon",
+      tahap: "Tahapan Pekerjaan",
+      jsaAktivitas: "JSA - 1. Aktivitas",
+      jsaBahaya: "JSA - 2. Bahaya",
+      jsaPengendalian: "JSA - 3. Langkah Pengendalian Bahaya",
+      jsaPj: "JSA - 4. Siapa yang Bertanggung Jawab"
+    };
+    for (var k in need) {
+      if (Object.prototype.hasOwnProperty.call(need, k)) {
+        d[k] = (d[k] || "").trim();
+        if (!d[k]) {
+          if (er) er.textContent = need[k] + " wajib diisi.";
+          if (frm.elements[k]) frm.elements[k].focus();
+          return;
+        }
+      }
+    }
+    if (!/^(\+62|62|0)8\d{8,11}$/.test(d.wa.replace(/[\s-]/g, ""))) {
+      if (er) er.textContent = "Nomor WhatsApp tidak valid. Contoh: 081234567890.";
+      if (frm.elements.wa) frm.elements.wa.focus();
+      return;
+    }
+    if (!members.length) { if (er) er.textContent = "Tambahkan minimal satu anggota pekerja."; return; }
+    if (d.mulai === d.selesai && d.js <= d.jm) { if (er) er.textContent = "Jam selesai harus setelah jam mulai."; return; }
+    if (d.mulai < iso || d.selesai < iso || d.selesai < d.mulai) {
+      if (er) er.textContent = "Tanggal tidak boleh sebelum hari ini, dan tanggal selesai tidak boleh sebelum tanggal mulai.";
+      return;
+    }
+  }
+
+  if (cur === "inc") {
+    var p3kItemInp = $("#p3kItemIn");
+    var p3kQtyInp = $("#p3kQtyIn");
+    var pendingIsi = p3kItemInp ? p3kItemInp.value.trim() : "";
+    var pendingQtyStr = p3kQtyInp ? p3kQtyInp.value.trim() : "";
+    var pendingQty = parseInt(pendingQtyStr, 10);
+    if (pendingIsi && pendingQtyStr && !isNaN(pendingQty) && pendingQty >= 1) {
+      p3kItems.push({ isi: pendingIsi, qty: pendingQty });
+      if (p3kItemInp) p3kItemInp.value = "";
+      if (p3kQtyInp) p3kQtyInp.value = "";
+      drawP3k();
+    }
+    d.p3k = p3kItems.map(function(it) {
+      return "- " + it.isi + " (Qty: " + it.qty + ")";
+    }).join("\n");
+    var check = validateIncData(d);
+    if (!check.ok) { if (er) er.textContent = check.msg; return; }
+  }
+
+  if (cur === "b3") {
+    var b3Check = validateB3Data(d);
+    if (!b3Check.ok) { if (er) er.textContent = b3Check.msg; return; }
+  }
+
+  var origLabel = submitBtn ? submitBtn.textContent : "";
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Menyimpan...";
+  }
+
+  try {
+    if (cur === "ptw") {
+      await sendPtw(d);
+      return;
+    }
+    if (cur === "inc") {
+      var nowInc = new Date();
+      var msg = FORMS.inc.s(d, nowInc);
+      await sendInc(d, msg, nowInc);
+      return;
+    }
+    if (cur === "b3") {
+      await sendB3Waste(d);
+      return;
+    }
+  } finally {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = origLabel;
+    }
+  }
+};
+
+var root = document.documentElement;
+function setTh(t) {
+  root.dataset.theme = t;
+  $("#thm").textContent = t === "dark" ? "\u2600\ufe0f" : "\ud83c\udf19";
+  try { localStorage.setItem("shr_th", t); } catch (e) {}
+}
+var th = null;
+try { th = localStorage.getItem("shr_th"); } catch (e) {}
+setTh(th || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
+$("#thm").onclick = function() { setTh(root.dataset.theme === "dark" ? "light" : "dark"); };
+
+function toast(t, bad) {
+  var e = $("#toast");
+  if (!e) return;
+  e.textContent = t;
+  e.style.background = bad ? "var(--red)" : "var(--amb)";
+  e.style.color = bad ? "#fff" : "var(--onamb)";
+  e.style.opacity = 1;
+  clearTimeout(e._t);
+  e._t = setTimeout(function() { e.style.opacity = 0; }, 4500);
+}
+
+function copyPlainText(text) {
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+    navigator.clipboard.writeText(text).catch(function() {});
+  }
+  var ta = document.createElement("textarea");
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); } catch (e) {}
+  document.body.removeChild(ta);
+  toast("Teks berhasil disalin ke clipboard.");
+}
+
+async function sendPtw(d) {
+  var savedItem = null;
+  if (isGasEnv()) {
+    try {
+      var res = await callGasServer("submitPermit", d);
+      if (res && res.item) savedItem = res.item;
+    } catch (err) {
+      toast("Gagal menyimpan ke Google Sheet: " + (err && err.message ? err.message : err), true);
+      return;
+    }
+  }
+
+  var nowIso = new Date().toISOString();
+  var newRow = savedItem || {
+    id: "LOC-" + Date.now(),
+    n: d.nama + " (" + d.dept + ")",
+    pemohon: d.nama || "",
+    dept: d.dept || "",
+    wa: d.wa || "",
+    j: d.jenis + (d.lokasi ? " \u00b7 " + d.lokasi : ""),
+    jenis: d.jenis,
+    lokasi: d.lokasi || "",
+    deskripsiPekerjaan: d.deskripsiPekerjaan || "",
+    t: d.mulai,
+    selesai: d.selesai || "",
+    jm: d.jm || "",
+    js: d.js || "",
+    jam: (d.jm || d.js) ? ((d.jm || "-") + " - " + (d.js || "-") + " WIB") : "",
+    tim: d.tim || "",
+    tahap: d.tahap || "",
+    jsaAktivitas: d.jsaAktivitas || "",
+    jsaBahaya: d.jsaBahaya || "",
+    jsaPengendalian: d.jsaPengendalian || "",
+    jsaPj: d.jsaPj || "",
+    ceklist: {},
+    d: nowIso,
+    s: "Menunggu konfirmasi"
+  };
+
+  ptw = [newRow].concat(ptw).slice(0, 50);
+  sv("shr_ptw_v1", ptw);
+  render();
+  if (adminLoggedIn) renderAdminPermitResponseTable();
+  closeDialogSafely(dlg);
+  toast(isGasEnv() ? "Permohonan izin kerja tersimpan ke Google Sheet." : "Permohonan izin kerja dikirim.");
+}
+
+async function sendInc(d, msg, nowInc) {
+  var savedItem = null;
+  var emailSentViaGas = false;
+  if (isGasEnv()) {
+    try {
+      var res = await callGasServer("saveIncident", Object.assign({}, d, {
+        fotoDataUrl: currentIncidentFotoDataUrl,
+        autotext: msg,
+        recipients: INCIDENT_EMAILS
+      }));
+      if (res && res.item) savedItem = res.item;
+      if (res && res.emailSent) emailSentViaGas = true;
+    } catch (err) {
+      toast("Gagal mencatat ke Google Sheet: " + (err && err.message ? err.message : err), true);
+    }
+  }
+
+  var newInc = Object.assign({
+    id: "INC-LOC-" + Date.now(),
+    d: (nowInc || new Date()).toISOString(),
+    nama: d.nama || "",
+    dept: d.dept || "Tidak Diketahui",
+    korban: d.korban || "",
+    unit: d.unit || "",
+    lokasi: d.lokasi || "",
+    stat: d.stat || "Luka Ringan",
+    dur: d.dur || "",
+    kronologi: d.kronologi || "",
+    desk: d.desk || "",
+    p3k: d.p3k || "",
+    fotoName: d.fotoName || "",
+    fotoDataUrl: currentIncidentFotoDataUrl,
+    fotoUrl: ""
+  }, savedItem || {}, {
+    fotoDataUrl: (savedItem && savedItem.fotoDataUrl) ? savedItem.fotoDataUrl : currentIncidentFotoDataUrl
+  });
+  incidentReports = [newInc].concat(incidentReports);
+  sv("shr_inc_v1", incidentReports);
+  if (adminLoggedIn) {
+    renderAdminPermitResponseTable();
+  }
+
+  copyPlainText(msg);
+  closeDialogSafely(dlg);
+
+  if (emailSentViaGas) {
+    toast("Laporan tersimpan & email terkirim ke hse.sudirmanhill@gmail.com dan tr.sudhilljakarta@gmail.com.");
+  } else {
+    toast("Autotex disalin & membuka email ke hse.sudirmanhill@gmail.com & tr.sudhilljakarta@gmail.com.");
+    var mailUrl = buildIncidentMailtoUrl(d, msg, nowInc || new Date());
+    try {
+      window.location.href = mailUrl;
+    } catch (err) {}
+  }
+}
+
+async function sendB3Waste(d) {
+  var nowB3 = new Date();
+  var tanggalIso = tanggalIsoLokal(nowB3);
+  var jamWib = jam(nowB3) + " WIB";
+  var savedItem = null;
+
+  if (isGasEnv()) {
+    try {
+      var res = await callGasServer("saveB3Waste", {
+        tanggal: tanggalIso,
+        jam: jamWib,
+        nama: d.nama,
+        dept: d.dept,
+        jenisLimbah: d.jenisLimbah,
+        sumberLimbah: d.sumberLimbah,
+        bentukLimbah: d.bentukLimbah,
+        jumlahKg: d.jumlahKg
+      });
+      if (res && res.item) savedItem = res.item;
+    } catch (err) {
+      toast("Gagal menyimpan ke Google Sheet: " + (err && err.message ? err.message : err), true);
+      return;
+    }
+  }
+
+  var newB3 = Object.assign({
+    id: "B3-LOC-" + Date.now(),
+    d: nowB3.toISOString(),
+    tanggal: tanggalIso,
+    jam: jamWib,
+    nama: d.nama,
+    dept: d.dept,
+    jenisLimbah: d.jenisLimbah,
+    sumberLimbah: d.sumberLimbah,
+    bentukLimbah: d.bentukLimbah,
+    jumlahKg: d.jumlahKg
+  }, savedItem || {});
+
+  b3WasteReports = [newB3].concat(b3WasteReports);
+  sv("shr_b3_v1", b3WasteReports);
+  if (adminLoggedIn) {
+    renderAdminPermitResponseTable();
+  }
+  closeDialogSafely(dlg);
+  toast("Penyerahan limbah B3 (" + d.jumlahKg + " Kg) berhasil dikirim.");
+}
+
+if (window.AndroidBridge && typeof window.AndroidBridge.printPage === "function") {
+  window.print = function() {
+    window.AndroidBridge.printPage(document.title || "Laporan_HSE_SHR");
+  };
+}
+
+render();
+renderPublicDeptViolationLog();
+syncFromGoogleSheets(true);
+</script>
+</body>
+</html>
